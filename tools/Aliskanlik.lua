@@ -1,0 +1,495 @@
+-- Aliskanlik Defteri: gunluk aliskanliklari isaretle, seriyi say
+local view = 'mini'
+local slots = {}      -- slots[s] = name ('' = empty)
+local done = {}       -- done[s]['YYYY-MM-DD'] = how many times that day
+local goal = {}       -- goal[s] = daily target (1 = a simple tick)
+local rows = {}       -- visible rows: rows[r] = slot index
+counters = {}         -- counters[r] = true when row r counts towards a goal
+local loaded = false
+local lastDay = -1
+local armed = nil
+local armedAt = 0
+local status = ''
+local chal = {}       -- 21-day goals: {name=, start='YYYY-MM-DD', days={[1..21]=true}}
+local chArm = nil     -- {c=, kind='re'|'del', at=}
+MAXC = 3
+
+MAXS = 6
+SLOTCOL = {'236,150,143', '84,178,232', '96,196,150', '176,104,196', '242,196,72', '240,140,190'}
+
+PALETTE_KEYS = {'Ink','HeadInk','Pink','Pink2','Berry','Red','Mute','Line','Soft','Paper'}
+THEMES = {'pembe','mavi','yesil','sari','lila'}
+PALETTES = {
+  pembe = {Ink='90,42,62', HeadInk='58,16,39', Pink='247,198,217', Pink2='229,143,177', Berry='185,85,127', Red='194,24,91', Mute='160,113,134', Line='246,220,231', Soft='255,241,246', Paper='255,250,252'},
+  mavi = {Ink='40,58,88', HeadInk='22,38,66', Pink='196,220,245', Pink2='140,182,228', Berry='74,120,178', Red='200,62,82', Mute='112,132,160', Line='220,232,246', Soft='239,246,255', Paper='250,252,255'},
+  yesil = {Ink='44,72,52', HeadInk='24,48,32', Pink='200,232,208', Pink2='142,198,158', Berry='74,140,96', Red='196,72,72', Mute='112,144,120', Line='222,240,226', Soft='240,250,242', Paper='250,254,251'},
+  sari = {Ink='84,66,28', HeadInk='60,44,10', Pink='250,230,170', Pink2='236,200,110', Berry='176,132,30', Red='200,72,48', Mute='150,130,90', Line='246,236,206', Soft='255,250,232', Paper='255,253,246'},
+  lila = {Ink='70,48,92', HeadInk='46,26,68', Pink='224,208,244', Pink2='184,156,224', Berry='128,92,180', Red='196,40,110', Mute='136,118,160', Line='236,228,248', Soft='247,242,255', Paper='252,250,255'},
+}
+
+local function V(name) return SKIN:GetVariable(name) or '' end
+local function set(k, v) SKIN:Bang('!SetVariable', k, v) end
+local function L(k) return SKIN:GetVariable('T_' .. k) or k end
+local function fmt(f, t) return (L(f):gsub('{(%a)}', function(c) return t[c] or '' end)) end
+local function trim(s) return ((s or ''):gsub('[\r\n|]', ' '):gsub('^%s+', ''):gsub('%s+$', '')) end
+local function todayNoon()
+  local t = os.date('*t')
+  return os.time{year = t.year, month = t.month, day = t.day, hour = 12}
+end
+local function dkey(t) return os.date('%Y-%m-%d', t) end
+local function dayNum(k)
+  local y, m, d = k:match('^(%d+)%-(%d+)%-(%d+)$')
+  return math.floor(os.time{year = tonumber(y), month = tonumber(m), day = tonumber(d), hour = 12} / 86400 + 0.5)
+end
+
+-- ---------- data, kept on this computer (survives reinstalls) ----------
+-- H|slot|name|goal       one line per habit
+-- D|YYYY-MM-DD|slot|count  one line per day a habit was ticked or counted
+-- C|YYYY-MM-DD|name        one line per 21-day goal (its start day), in order
+-- X|goal|day               one line per marked day (1..21) of a 21-day goal
+local function dataPath() return V('SETTINGSPATH') .. V('Sk') .. '-aliskanliklar.txt' end
+local function save()
+  local f = io.open(dataPath(), 'wb')
+  if not f then return end
+  for s = 1, MAXS do
+    if slots[s] ~= '' then f:write('H|' .. s .. '|' .. slots[s] .. '|' .. goal[s] .. '\n') end
+  end
+  for s = 1, MAXS do
+    local keys = {}
+    for k in pairs(done[s]) do keys[#keys + 1] = k end
+    table.sort(keys)
+    for _, k in ipairs(keys) do f:write('D|' .. k .. '|' .. s .. '|' .. done[s][k] .. '\n') end
+  end
+  for c, ch in ipairs(chal) do
+    f:write('C|' .. ch.start .. '|' .. ch.name .. '\n')
+    -- marks outside 1..21 are kept too, so moving the start back and forth never loses a ticked day
+    for d = -90, 111 do if ch.days[d] then f:write('X|' .. c .. '|' .. d .. '\n') end end
+  end
+  f:close()
+end
+local function load()
+  if loaded then return end
+  loaded = true
+  for s = 1, MAXS do slots[s] = ''; done[s] = {}; goal[s] = 1 end
+  local f = io.open(dataPath(), 'rb')
+  if f then
+    for raw in f:lines() do
+      local line = raw:gsub('\r', ''):gsub('^\239\187\191', '')
+      local s, n = line:match('^H|(%d+)|(.*)$')
+      if s and tonumber(s) and tonumber(s) <= MAXS then
+        local nm, g = n:match('^(.*)|(%d+)$')
+        slots[tonumber(s)] = nm or n
+        goal[tonumber(s)] = math.max(1, tonumber(g or '1'))
+      end
+      local k, s2, c = line:match('^D|(%d+%-%d+%-%d+)|(%d+)|?(%d*)$')
+      if k and tonumber(s2) and tonumber(s2) <= MAXS and tonumber(c ~= '' and c or '1') > 0 then
+        done[tonumber(s2)][k] = tonumber(c ~= '' and c or '1')
+      end
+      local cs, cn = line:match('^C|(%d+%-%d+%-%d+)|(.*)$')
+      if cs and #chal < MAXC then chal[#chal + 1] = {name = cn, start = cs, days = {}} end
+      local xc, xd = line:match('^X|(%d+)|(%-?%d+)$')
+      if xc and chal[tonumber(xc)] and tonumber(xd) >= -90 and tonumber(xd) <= 111 then chal[tonumber(xc)].days[tonumber(xd)] = true end
+    end
+    f:close()
+  else
+    for s = 1, 4 do slots[s] = L('Def' .. s) end
+    goal[1] = 8
+    save()
+  end
+end
+
+local function ok(s, k) return (done[s][k] or 0) >= goal[s] end
+local function streak(s)
+  local t = todayNoon()
+  if not ok(s, dkey(t)) then t = t - 86400 end
+  local n = 0
+  while ok(s, dkey(t)) do n = n + 1; t = t - 86400 end
+  return n
+end
+local function best(s)
+  local ns = {}
+  for k in pairs(done[s]) do if ok(s, k) then ns[#ns + 1] = dayNum(k) end end
+  table.sort(ns)
+  local b, run, prev = 0, 0, nil
+  for _, x in ipairs(ns) do
+    if prev and x == prev + 1 then run = run + 1 else run = 1 end
+    if run > b then b = run end
+    prev = x
+  end
+  return b
+end
+
+-- ---------- theme ----------
+function themePath() return V('SETTINGSPATH') .. V('Sk') .. '-tema.txt' end
+function writeTheme(name)
+  local p = PALETTES[name]
+  if not p then return false end
+  local f = io.open(V('@') .. 'Tema.inc', 'w')
+  if not f then return false end
+  f:write('[Variables]\nTheme=' .. name .. '\nImgSfx=' .. (name == 'pembe' and '' or ('-' .. name)) .. '\n')
+  for _, k in ipairs(PALETTE_KEYS) do f:write(k .. '=' .. p[k] .. '\n') end
+  f:close()
+  return true
+end
+
+function SetTheme(i)
+  local name = THEMES[i]
+  if not name or name == V('Theme') then return end
+  local f = io.open(themePath(), 'w')
+  if f then f:write(name .. '\n'); f:close() end
+  SKIN:Bang('!WriteKeyValue', 'Variables', 'StartView', 'set', V('@') .. 'Variables.inc')
+  if writeTheme(name) then SKIN:Bang('!Refresh') end
+end
+
+-- ---------- start ----------
+function Initialize()
+  -- after a reinstall the skin comes back pink: put the saved colour back
+  local f = io.open(themePath(), 'r')
+  if f then
+    local want = (f:read('*l') or ''):gsub('^\239\187\191', ''):gsub('%s', '')
+    f:close()
+    if PALETTES[want] and want ~= V('Theme') and writeTheme(want) then
+      SKIN:Bang('!Refresh')
+      return
+    end
+  end
+  load()
+  if V('StartView') ~= '' then
+    local v = V('StartView')
+    SKIN:Bang('!WriteKeyValue', 'Variables', 'StartView', '', V('@') .. 'Variables.inc')
+    Show(v)
+  else
+    Show('mini')
+  end
+end
+
+function Update()
+  local now = os.time()
+  local t = os.date('*t', now)
+  if t.day ~= lastDay then
+    lastDay = t.day
+    Draw()
+  end
+  if chArm and now - chArm.at > 6 then
+    chArm = nil
+    Draw()
+  end
+  if armed and now - armedAt > 6 then
+    armed = nil
+    status = ''
+    Draw()
+  end
+  return 0
+end
+
+-- ---------- views ----------
+function Show(v)
+  view = v
+  armed = nil
+  chArm = nil
+  status = ''
+  Draw()
+end
+
+function Toggle()
+  if view == 'mini' then Show('main') else Show('mini') end
+end
+
+function Draw()
+  load()
+  local today = todayNoon()
+  local tk = dkey(today)
+  local t = os.date('*t', today)
+  set('DateLbl', fmt('DateFmt', {d = t.day, M = L('M' .. t.month), W = L('D' .. t.wday)}))
+
+  -- last 7 days, oldest on the left
+  for k = 1, 7 do
+    local w = os.date('*t', today - (7 - k) * 86400).wday
+    set('W' .. k, L('DM' .. w))
+  end
+
+  rows = {}
+  counters = {}
+  for s = 1, MAXS do if slots[s] ~= '' then rows[#rows + 1] = s end end
+  local n, nd = #rows, 0
+  for r = 1, MAXS do
+    local s = rows[r]
+    if s then
+      local col = SLOTCOL[s]
+      local isDone = ok(s, tk)
+      if isDone then nd = nd + 1 end
+      local cnt = done[s][tk] or 0
+      counters[r] = goal[s] > 1
+      set('R' .. r .. 'Q', (goal[s] > 1 and not isDone) and tostring(cnt) or '')
+      set('R' .. r .. 'Cnt', goal[s] > 1 and (cnt .. '/' .. goal[s]) or '')
+      set('R' .. r .. 'N', slots[s])
+      set('R' .. r .. 'C', col)
+      set('R' .. r .. 'F', isDone and '255' or '0')
+      set('R' .. r .. 'K', isDone and '255' or '0')
+      set('R' .. r .. 'Bg', isDone and V('Soft') or '255,255,255')
+      local st = streak(s)
+      set('R' .. r .. 'S', tostring(st))
+      set('R' .. r .. 'SC', st > 0 and '255,150,90' or V('Line'))
+      set('R' .. r .. 'SI', st > 0 and '255,214,102' or V('Line'))
+      set('R' .. r .. 'B', fmt('Best', {b = best(s)}))
+      for k = 1, 7 do
+        local dk = dkey(today - (7 - k) * 86400)
+        local c = done[s][dk] or 0
+        set('R' .. r .. 'D' .. k .. 'A', c >= goal[s] and '255' or (c > 0 and '90' or '0'))
+      end
+    end
+  end
+
+  -- footer
+  local foot = (n == 0) and 150 or (118 + n * 56 + 6)
+  set('FootY', tostring(foot))
+  set('ProgW', tostring(n > 0 and math.max(nd > 0 and 12 or 0, math.floor(372 * nd / n)) or 0))
+  set('ProgTxt', n > 0 and fmt('Progress', {n = nd, t = n}) or '')
+  local msg = ''
+  if n > 0 then
+    if nd == n then msg = L('Msg3')
+    elseif nd == 0 then msg = L('Msg0')
+    elseif n - nd == 1 then msg = L('Msg2')
+    else msg = L('Msg1') end
+  end
+  set('Msg', msg)
+
+  -- mini badge: how many are left today
+  if n == 0 then set('BadgeA', '0'); set('Badge', '')
+  elseif nd == n then set('BadgeA', '255'); set('Badge', '✓'); set('BadgeCol', '96,196,150')
+  else set('BadgeA', '255'); set('Badge', tostring(n - nd)); set('BadgeCol', V('Red')) end
+
+  -- settings slots
+  for s = 1, MAXS do
+    if slots[s] ~= '' then
+      set('S' .. s .. 'N', slots[s]); set('S' .. s .. 'T', V('Ink')); set('S' .. s .. 'D', slots[s])
+      set('S' .. s .. 'X', armed == s and L('DelArm') or '×')
+      set('S' .. s .. 'DA', '255')
+      set('S' .. s .. 'G', fmt('Times', {n = goal[s]})); set('S' .. s .. 'GV', tostring(goal[s]))
+    else
+      set('S' .. s .. 'N', L('AddNew')); set('S' .. s .. 'T', V('Mute')); set('S' .. s .. 'D', '')
+      set('S' .. s .. 'X', '')
+      set('S' .. s .. 'DA', '90')
+      set('S' .. s .. 'G', ''); set('S' .. s .. 'GV', '')
+    end
+  end
+  for i, th in ipairs(THEMES) do set('Sw' .. i .. 'A', th == V('Theme') and '255' or '0') end
+  set('Status', status)
+  set('BobTxt', V('Bob') == '1' and L('On') or L('Off'))
+
+  -- tabs
+  set('TabAF', view == 'main' and V('Pink2') or '0,0,0,0'); set('TabAT', view == 'main' and '255,255,255' or V('Berry'))
+  set('TabBF', view == 'ch' and V('Pink2') or '0,0,0,0'); set('TabBT', view == 'ch' and '255,255,255' or V('Berry'))
+
+  -- 21-day goals
+  local todayN = dayNum(tk)
+  for c = 1, MAXC do
+    local ch = chal[c]
+    if ch then
+      local ti = todayN - dayNum(ch.start) + 1
+      local col = SLOTCOL[(c + 1) % #SLOTCOL + 1]
+      local cnt = 0
+      for d = 1, 21 do
+        local st
+        if ch.days[d] then cnt = cnt + 1; st = 'done'
+        elseif d == ti then st = 'today'
+        elseif d < ti then st = 'miss'
+        else st = 'future' end
+        local P = 'C' .. c .. 'D' .. d
+        if st == 'done' then set(P .. 'F', col .. ',255'); set(P .. 'S', col .. ',255'); set(P .. 'T', '255,255,255,255'); set(P .. 'W', '1.5')
+        elseif st == 'today' then set(P .. 'F', '255,255,255,255'); set(P .. 'S', V('Berry') .. ',255'); set(P .. 'T', V('Berry') .. ',255'); set(P .. 'W', '2.5')
+        elseif st == 'miss' then set(P .. 'F', V('Line') .. ',255'); set(P .. 'S', V('Line') .. ',255'); set(P .. 'T', V('Mute') .. ',255'); set(P .. 'W', '1.5')
+        else set(P .. 'F', '255,255,255,0'); set(P .. 'S', V('Line') .. ',255'); set(P .. 'T', V('Mute') .. ',130'); set(P .. 'W', '1.5') end
+      end
+      local run, d = 0, math.min(ti, 21)
+      if not ch.days[d] then d = d - 1 end
+      while d >= 1 and ch.days[d] do run = run + 1; d = d - 1 end
+      local y, m, dd = ch.start:match('^(%d+)%-(%d+)%-(%d+)$')
+      set('C' .. c .. 'N', ch.name)
+      set('C' .. c .. 'Col', col)
+      set('C' .. c .. 'Start', fmt('ChStart', {d = tonumber(dd), m = L('MS' .. tonumber(m))}))
+      set('C' .. c .. 'Cnt', cnt .. '/21')
+      local stt
+      if cnt == 21 then stt = L('ChDone')
+      elseif ti > 21 then stt = L('ChOver')
+      elseif run >= 2 then stt = fmt('ChStreak', {n = run})
+      else stt = fmt('ChDay', {d = math.max(1, ti)}) end
+      set('C' .. c .. 'Msg', stt)
+      set('C' .. c .. 'Re', (chArm and chArm.c == c and chArm.kind == 're') and L('ChSure') or L('ChRestart'))
+      set('C' .. c .. 'Del', (chArm and chArm.c == c and chArm.kind == 'del') and L('ChSure') or L('ChDel'))
+      set('C' .. c .. 'DV', ch.name)
+    else
+      set('C' .. c .. 'DV', '')
+    end
+  end
+  local nc = #chal
+  local chH = 120 + 128 * nc + (nc < MAXC and 40 or -8) + 16
+
+  -- which meters are visible
+  local show = {}
+  if view == 'main' then
+    show = {Panel = 1, Main = 1, Tabs = 1}
+    if n == 0 then show.Empty = 1 else show.Foot = 1 end
+    for r = 1, n do show['R' .. r] = 1; if counters[r] then show['M' .. r] = 1 end end
+    set('PanelH', tostring(foot + 52))
+  elseif view == 'ch' then
+    show = {Panel = 1, Tabs = 1, Ch = 1}
+    for c = 1, nc do show['C' .. c] = 1 end
+    if nc < MAXC then show['N' .. (nc + 1)] = 1 end
+    set('PanelH', tostring(chH))
+  elseif view == 'set' then
+    show = {Panel = 1, Set = 1}
+    set('PanelH', '608')
+  end
+  for _, g in ipairs({'Panel', 'Main', 'Empty', 'Foot', 'Set', 'R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'M1', 'M2', 'M3', 'M4', 'M5', 'M6', 'Tabs', 'Ch', 'C1', 'C2', 'C3', 'N1', 'N2', 'N3'}) do
+    SKIN:Bang(show[g] and '!ShowMeterGroup' or '!HideMeterGroup', g)
+  end
+  SKIN:Bang('!UpdateMeter', '*')
+  SKIN:Bang('!Redraw')
+end
+
+-- ---------- ticking ----------
+local function setCount(s, dk, c)
+  done[s][dk] = (c > 0) and c or nil
+  save()
+  Draw()
+end
+
+-- a simple habit flips on and off; a counted one goes up by one (the minus button takes one back)
+function Tick(r)
+  local s = rows[r]
+  if not s then return end
+  local dk = dkey(todayNoon())
+  local c = done[s][dk] or 0
+  if goal[s] == 1 then setCount(s, dk, c > 0 and 0 or 1)
+  else setCount(s, dk, math.min(99, c + 1)) end
+end
+
+function Minus(r)
+  local s = rows[r]
+  if not s then return end
+  local dk = dkey(todayNoon())
+  local c = done[s][dk] or 0
+  if c > 0 then setCount(s, dk, c - 1) end
+end
+
+-- a dot on an earlier day fills that whole day, or empties it
+function Dot(r, k)
+  local s = rows[r]
+  if not s then return end
+  local dk = dkey(todayNoon() - (7 - k) * 86400)
+  setCount(s, dk, ok(s, dk) and 0 or goal[s])
+end
+
+function Goal(s)
+  if slots[s] == '' then return end
+  local g = tonumber((V('NewGoal'):match('%d+'))) or goal[s]
+  goal[s] = math.max(1, math.min(99, g))
+  save()
+  Draw()
+end
+
+-- ---------- editing ----------
+function Rename(s)
+  local name = trim(V('NewName'))
+  if name == '' or name == L('AddNew') then return end
+  if slots[s] == '' then goal[s] = 1 end
+  slots[s] = name
+  save()
+  Draw()
+end
+
+function Del(s)
+  if slots[s] == '' then return end
+  if armed ~= s then
+    armed = s
+    armedAt = os.time()
+    status = L('DelHint')
+    Draw()
+    return
+  end
+  armed = nil
+  status = ''
+  slots[s] = ''
+  done[s] = {}
+  goal[s] = 1
+  save()
+  Draw()
+end
+
+function ToggleLang()
+  local l = V('Lang') == 'en' and 'tr' or 'en'
+  SKIN:Bang('!WriteKeyValue', 'Variables', 'Lang', l, V('@') .. 'Variables.inc')
+  SKIN:Bang('!WriteKeyValue', 'Variables', 'StartView', 'set', V('@') .. 'Variables.inc')
+  SKIN:Bang('!Refresh')
+end
+
+function ToggleBob()
+  local b = V('Bob') == '1' and '0' or '1'
+  SKIN:Bang('!WriteKeyValue', 'Variables', 'Bob', b, V('@') .. 'Variables.inc')
+  set('Bob', b)
+  Draw()
+end
+
+-- ---------- 21-day goals ----------
+function ChName(c)
+  local name = trim(V('NewCh'))
+  if name == '' then return end
+  if chal[c] then chal[c].name = name
+  elseif c == #chal + 1 and c <= MAXC then chal[c] = {name = name, start = dkey(todayNoon()), days = {}} end
+  save()
+  Draw()
+end
+
+function ChDot(c, d)
+  local ch = chal[c]
+  if not ch then return end
+  local ti = dayNum(dkey(todayNoon())) - dayNum(ch.start) + 1
+  if d > ti then return end  -- the future cannot be ticked yet
+  ch.days[d] = (not ch.days[d]) or nil
+  save()
+  Draw()
+end
+
+local function armCh(c, kind)
+  if chArm and chArm.c == c and chArm.kind == kind then chArm = nil; return true end
+  chArm = {c = c, kind = kind, at = os.time()}
+  Draw()
+  return false
+end
+
+function ChRestart(c)
+  if not chal[c] or not armCh(c, 're') then return end
+  chal[c].start = dkey(todayNoon())
+  chal[c].days = {}
+  save()
+  Draw()
+end
+
+function ChDel(c)
+  if not chal[c] or not armCh(c, 'del') then return end
+  table.remove(chal, c)
+  save()
+  Draw()
+end
+
+-- move the start day: earlier (-1) for a goal begun on paper before the widget, or back later (+1)
+-- marks stay on their dates, so their day numbers shift with the start
+function ChShift(c, dir)
+  local ch = chal[c]
+  if not ch then return end
+  local st = dayNum(ch.start)
+  local today = dayNum(dkey(todayNoon()))
+  if dir > 0 and st >= today then return end
+  if dir < 0 and today - st >= 60 then return end
+  local y, m, d = ch.start:match('^(%d+)%-(%d+)%-(%d+)$')
+  ch.start = dkey(os.time{year = tonumber(y), month = tonumber(m), day = tonumber(d), hour = 12} + dir * 86400)
+  local nd = {}
+  for k in pairs(ch.days) do
+    local j = k - dir
+    if j >= -90 and j <= 111 then nd[j] = true end
+  end
+  ch.days = nd
+  save()
+  Draw()
+end
