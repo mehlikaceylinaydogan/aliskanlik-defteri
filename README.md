@@ -61,16 +61,6 @@ Gerekli paketleri kendisi kurar (Ubuntu, Debian, Mint, Pop!_OS, Fedora, Arch, op
 
 Ayrıntılar: [mac-linux/README.md](mac-linux/README.md)
 
-## 📱 Tablet ve telefon (Android, Samsung, iPad)
-
-Rainmeter yalnızca Windows'ta çalıştığı için `.rmskin` tablete kurulmaz. Onun yerine web sürümünü kullanabilirsin:
-
-1. Tabletinde Chrome ya da Samsung Internet ile şu adresi aç: **[https://mehlikaceylinaydogan.github.io/aliskanlik-defteri/web/](https://mehlikaceylinaydogan.github.io/aliskanlik-defteri/web/)**
-2. Menüden **"Ana ekrana ekle"** (Samsung Internet'te **"Sayfayı ekle → Ana ekran"**) seçeneğine dokun.
-3. Ana ekrandaki pembe simgeden uygulama gibi açılır.
-
-Veriler yalnızca o tablette, tarayıcının içinde durur. Bilgisayarındaki widget ile eşitlenmez.
-
 ## 🔒 Gizlilik
 
 Alışkanlıkların ve tiklerin yalnızca senin bilgisayarında durur (Rainmeter'ın ayar klasöründe `AliskanlikDefteri-aliskanliklar.txt`). Widget'ı güncellesen ya da yeniden kursan da kaybolmaz. Hiçbir yere bağlanmaz.
