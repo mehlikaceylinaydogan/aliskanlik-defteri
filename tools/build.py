@@ -24,7 +24,9 @@ def w16(path, text):
     open(path, 'w', encoding='utf-16', newline='').write(text.replace('\r\n', '\n').replace('\n', '\r\n'))
 
 
-w16(f'{base}/{R}/Variables.inc', "[Variables]\nBob=1\nLang=tr\nStartView=\n")
+w16(f'{base}/{R}/Variables.inc', "[Variables]\nBob=1\nLang=tr\nStartView=\n"
+    # ç/ğ/ş gibi harfli Windows kullanıcı adlarında Lua dosya açamazsa kayıtlar burada durur, güncellemede korunur
+    + ''.join(f'KV_{SK}_{k}_txt=\n' for k in ('aliskanliklar', 'tema')))
 w16(f'{base}/{R}/Aliskanlik.lua', open(f'{HERE}/Aliskanlik.lua', encoding='utf-8').read())
 for lang in ('tr', 'en'):
     w16(f'{base}/{R}/Dil-{lang}.inc', inc(lang))
