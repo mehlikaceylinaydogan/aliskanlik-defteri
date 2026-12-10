@@ -3,13 +3,15 @@
 # ✅ Alışkanlık Defteri
 
 **Alışkanlıklarını işaretleyip serini sayan, estetik bir masaüstü widget'ı**
-*An aesthetic Windows desktop widget for daily habits, streaks and 21-day goals*
-
-<img src="docs/onizleme.png" width="300" alt="Alışkanlık Defteri önizleme">
-
-## ⬇️ [Tek tıkla indir: AliskanlikDefteri.rmskin](https://github.com/mehlikaceylinaydogan/aliskanlik-defteri/raw/main/AliskanlikDefteri.rmskin)
+*An aesthetic desktop widget for Windows, Mac and Linux: for daily habits, streaks and 21-day goals*
 
 </div>
+
+| 🪟 Windows | 🍎 Mac | 🐧 Linux |
+|:-:|:-:|:-:|
+| <img src="docs/onizleme.png" width="250" alt="Windows"> | <img src="mac-linux/onizleme-mac.png" width="250" alt="Mac"> | <img src="mac-linux/onizleme-linux.png" width="250" alt="Linux"> |
+| **[⬇️ AliskanlikDefteri.rmskin](https://github.com/mehlikaceylinaydogan/aliskanlik-defteri/raw/main/AliskanlikDefteri.rmskin)** | **[Kurulum ↓](#-mace-kurulum)** | **[Kurulum ↓](#-linuxa-kurulum)** |
+
 
 ---
 
@@ -28,7 +30,7 @@ Su içmek, kitap okumak, spor yapmak... Hepsini bir uygulamaya yazıyoruz ama uy
 - 🎨 **5 pastel renk:** pembe, mavi, yeşil, sarı, lila
 - 🌍 **Dil:** Türkçe ya da English
 
-## 🚀 Kurulum
+## 🪟 Windows'a kurulum
 
 1. Önce ücretsiz [Rainmeter](https://www.rainmeter.net/)'ı kur. **Launch Rainmeter on startup** işaretli kalsın.
 2. Yukarıdaki dosyayı indir, çift tıkla ve **Install**'a bas. Pano sağ üstte belirir; tutup sürükleyerek taşıyabilirsin.
@@ -39,17 +41,25 @@ Su içmek, kitap okumak, spor yapmak... Hepsini bir uygulamaya yazıyoruz ama uy
 - **Ayarlar:** isme dokun, yaz, **Enter**. Sağdaki kutu günlük hedef (**1 kez** tek tik, **8** yazarsan sayaç). En fazla 6 alışkanlık. Silmek için **×**'e iki kez bas (geçmişi de silinir). İsmi değiştirmek seriyi bozmaz.
 - **21 gün:** üstteki sekmeye bas, **+ 21 günlük yeni hedef başlat**, adını yaz, Enter. Yaptığın günün noktasına dokun. **‹** başlangıcı bir gün geri, **›** bir gün ileri alır. **baştan başla** ve **sil** iki dokunuş ister.
 
-## 🍎🐧 Mac ve Linux
+## 🍎 Mac'e kurulum
 
-Alışkanlık Defteri Mac'te ve Linux'ta da çalışır, ek bir widget programı gerekmez. Görünüşü Windows'takiyle aynı, ekranda da aynı oranda yer kaplar. Alışkanlıklar, seriler, sayaçlar ve 21 gün sayfası Windows'taki kurallarla çalışır.
+Ek bir widget programı gerekmez; Alışkanlık Defteri kendi küçük uygulamasıyla masaüstünde durur, Windows'taki gibi görünür ve ekranda aynı oranda yer kaplar.
 
-<img src="mac-linux/onizleme-mac.png" width="420" alt="Mac'te Alışkanlık Defteri">
+1. Bu depoyu indir: yeşil **Code** düğmesi › **Download ZIP**, sonra ZIP'e çift tıkla.
+2. **Terminal**'i aç (Spotlight'ta ⌘ Boşluk, "Terminal" yaz).
+3. `bash ` yaz (sonunda bir boşluk), Finder'dan **mac-linux/mac/kur.sh** dosyasını Terminal penceresine sürükle bırak, **Enter**'a bas.
+4. İlk seferde Mac "geliştirici araçları" kurmak isteyebilir: **Yükle**'ye bas, bitince 3. adımı tekrarla.
 
-**Mac:** Bu depoyu indir (yeşil **Code** › **Download ZIP**), ZIP'i aç. **Terminal**'de `bash ` yaz, **mac-linux/mac/kur.sh** dosyasını Terminal'e sürükle bırak, **Enter**'a bas.
+Menü çubuğunda ✅ simgesi çıkar: oradan açıp küçültebilir, "Bilgisayar açılınca başlasın"ı açıp kapatabilirsin. Uygulama senin Mac'inde derlendiği için "tanınmayan geliştirici" uyarısı çıkmaz. Kaldırmak için: `bash mac-linux/mac/kaldir.sh`
 
-**Linux:** Depoyu indir, klasörde terminal aç: `bash mac-linux/linux/kur.sh`. Gereken paketleri kendisi kurar (Ubuntu, Debian, Mint, Fedora, Arch, openSUSE).
+## 🐧 Linux'a kurulum
 
-Ayrıntılar ve kaldırma: [mac-linux/README.md](mac-linux/README.md)
+1. Depoyu indir ve aç (ya da `git clone`).
+2. Klasörde terminal aç: `bash mac-linux/linux/kur.sh`
+
+Gerekli paketleri kendisi kurar (Ubuntu, Debian, Mint, Pop!_OS, Fedora, Arch, openSUSE). Bilgisayar açılınca kendiliğinden gelir, uygulamalar menüsünde **Alışkanlık Defteri** olarak durur. Kaldırmak için: `bash mac-linux/linux/kaldir.sh`
+
+Ayrıntılar: [mac-linux/README.md](mac-linux/README.md)
 
 ## 🔒 Gizlilik
 
@@ -67,8 +77,13 @@ A cute Rainmeter widget for Windows. Tap a habit to tick it for today, watch you
 ## 📁 İçindekiler
 
 - `AliskanlikDefteri.rmskin`: kurulum dosyası
-- `rainmeter/AliskanlikDefteri/`: skin'in kendisi
+- 🪟 `rainmeter/AliskanlikDefteri/`: skin'in kendisi
 - `tools/`: skin'i üreten betik (`build.py`), Lua kodu, dil dosyası ve önizleme çizimi
+- `mac-linux/`: Mac ve Linux sürümü
+  - `mac/`: Mac uygulaması (Swift) ve kurulum betiği
+  - `linux/`: Linux uygulaması (GTK) ve kurulum betiği
+  - `web/`: widget'ın arayüzü (iki platformda ortak)
+  - `test/`, `docs/mac-test/`: GitHub'ın Mac sunucusundaki otomatik deneme ve ekran görüntüleri
 
 ## Fontlar
 
