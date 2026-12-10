@@ -1,0 +1,17 @@
+{
+  "ad": "Alışkanlık Defteri",
+  "kimlik": "io.github.mehlikaceylinaydogan.aliskanlikdefteri",
+  "linuxAd": "aliskanlik-defteri",
+  "simge": "✅",
+  "linuxSimge": "checkbox-checked-symbolic",
+  "httpOnek": [],
+  "acik": [
+    440,
+    560
+  ],
+  "kapali": [
+    96,
+    100
+  ],
+  "acikkenUstte": true
+}

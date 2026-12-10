@@ -39,6 +39,18 @@ Su içmek, kitap okumak, spor yapmak... Hepsini bir uygulamaya yazıyoruz ama uy
 - **Ayarlar:** isme dokun, yaz, **Enter**. Sağdaki kutu günlük hedef (**1 kez** tek tik, **8** yazarsan sayaç). En fazla 6 alışkanlık. Silmek için **×**'e iki kez bas (geçmişi de silinir). İsmi değiştirmek seriyi bozmaz.
 - **21 gün:** üstteki sekmeye bas, **+ 21 günlük yeni hedef başlat**, adını yaz, Enter. Yaptığın günün noktasına dokun. **‹** başlangıcı bir gün geri, **›** bir gün ileri alır. **baştan başla** ve **sil** iki dokunuş ister.
 
+## 🍎🐧 Mac ve Linux
+
+Alışkanlık Defteri Mac'te ve Linux'ta da çalışır, ek bir widget programı gerekmez. Görünüşü Windows'takiyle aynı, ekranda da aynı oranda yer kaplar. Alışkanlıklar, seriler, sayaçlar ve 21 gün sayfası Windows'taki kurallarla çalışır.
+
+<img src="mac-linux/onizleme-mac.png" width="420" alt="Mac'te Alışkanlık Defteri">
+
+**Mac:** Bu depoyu indir (yeşil **Code** › **Download ZIP**), ZIP'i aç. **Terminal**'de `bash ` yaz, **mac-linux/mac/kur.sh** dosyasını Terminal'e sürükle bırak, **Enter**'a bas.
+
+**Linux:** Depoyu indir, klasörde terminal aç: `bash mac-linux/linux/kur.sh`. Gereken paketleri kendisi kurar (Ubuntu, Debian, Mint, Fedora, Arch, openSUSE).
+
+Ayrıntılar ve kaldırma: [mac-linux/README.md](mac-linux/README.md)
+
 ## 🔒 Gizlilik
 
 Alışkanlıkların ve tiklerin yalnızca senin bilgisayarında durur (Rainmeter'ın ayar klasöründe `AliskanlikDefteri-aliskanliklar.txt`). Widget'ı güncellesen ya da yeniden kursan da kaybolmaz. Hiçbir yere bağlanmaz.

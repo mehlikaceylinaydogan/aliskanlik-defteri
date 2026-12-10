@@ -1,0 +1,19 @@
+bekle 10
+foto 1-kapali
+tikla 41 41
+bekle 4
+foto 2-acik
+tikla 375 248
+tikla 375 248
+tikla 375 248
+tikla 375 316
+bekle 2
+foto 3-isaretlendi
+tikla 64 178
+bekle 2
+tikla 220 258
+bekle 1
+yaz Sigarasiz gun
+enter
+bekle 2
+foto 4-21gun

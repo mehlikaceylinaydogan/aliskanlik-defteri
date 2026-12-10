@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alışkanlık Defteri</title>
+<style>
+/* Alışkanlık Defteri: Windows'taki Rainmeter sürümünün Mac/Linux karşılığı. Aynı görünüm, aynı kurallar. */
+:root{--ink:#5a2a3e;--head:#3a1027;--pink:#f7c6d9;--pink2:#e58fb1;--berry:#b9557f;--red:#c2185b;--mute:#a07186;--line:#f6dce7;--soft:#fff1f6;--paper:#fffafc;--script:'Cormorant Garamond',Georgia,serif}
+:root[data-tone=mavi]{--pink:#c4dcf5;--pink2:#8cb6e4;--berry:#4a78b2}
+:root[data-tone=yesil]{--pink:#c8e8d0;--pink2:#8ec69e;--berry:#4a8c60}
+:root[data-tone=sari]{--pink:#fae6aa;--pink2:#ecc86e;--berry:#b0841e}
+:root[data-tone=lila]{--pink:#e0d0f4;--pink2:#b89ce0;--berry:#805cb4}
+*{box-sizing:border-box}
+html,body{margin:0;background:transparent}
+body{color:var(--ink);font:15px/1.35 Nunito,"Segoe UI",system-ui,sans-serif;user-select:none;-webkit-user-select:none}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+.mini{position:absolute;top:8px;right:10px;width:62px;height:66px;z-index:3}
+.mini svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 3px 3px rgba(176,33,95,.28))}
+@media(prefers-reduced-motion:no-preference){.mini svg{animation:bob 3.2s ease-in-out infinite}.nobob .mini svg{animation:none}.mini:hover svg{animation:wig .6s ease-in-out infinite}}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-3px) rotate(4deg)}}
+@keyframes wig{0%,100%{transform:rotate(-6deg) scale(1.05)}50%{transform:rotate(6deg) scale(1.05)}}
+.badge{position:absolute;top:-5px;right:-6px;background:var(--red);color:#fff;font-weight:900;font-size:12px;line-height:18px;min-width:22px;height:22px;border-radius:11px;padding:0 5px;border:2px solid #fff;text-align:center}
+.badge.ok{background:#4fbf86}.badge:empty{display:none}
+.panel{position:absolute;top:84px;left:6px;right:6px;background:var(--paper);border:3px solid var(--pink);border-radius:22px;overflow:hidden;display:none;box-shadow:0 8px 22px rgba(120,20,70,.18)}
+.open .panel{display:block}
+.ph{background:var(--pink);padding:10px 12px 16px 14px;display:flex;align-items:center;gap:8px;position:relative;cursor:grab}
+.ph::after{content:'';position:absolute;left:0;right:0;bottom:-7px;height:8px;background:radial-gradient(circle at 7px 0,var(--pink) 6px,transparent 6.5px) 0 0/14px 8px repeat-x}
+.ph svg{width:30px;height:32px;flex:none}
+.ph b{font:italic 700 30px/1 var(--script);color:var(--head);flex:1;white-space:nowrap}
+.ph button{background:rgba(255,255,255,.7);border-radius:20px;height:34px;padding:0 14px;font-weight:800;font-size:14px;color:var(--head)}
+.ph button:hover{background:#fff}
+.pb{padding:16px 14px 14px}
+.top{display:flex;align-items:center;gap:8px;margin-bottom:2px}
+.top h2{font:italic 700 23px/1.1 var(--script);color:var(--berry);margin:0;flex:1;white-space:nowrap}
+.tabs{display:flex;border:2px solid var(--line);border-radius:20px;padding:2px;background:#fff}
+.tabs button{border-radius:16px;padding:3px 16px;font-weight:900;font-size:13.5px;color:var(--berry)}
+.tabs button.on{background:var(--pink2);color:#fff}
+.wk{display:flex;gap:0;margin:2px 0 6px 66px;font-size:11px;font-weight:800;color:var(--berry)}
+.wk span{width:22px;text-align:center}.wk em{font-style:normal;color:var(--mute);margin-left:10px;font-weight:700}
+.row{display:grid;grid-template-columns:52px minmax(0,1fr) auto 64px;align-items:center;gap:4px;border:2px solid var(--line);border-radius:18px;padding:8px 10px 8px 8px;margin-bottom:7px;background:#fff}
+.row.done{background:var(--soft)}
+.big{width:44px;height:44px;border-radius:50%;border:3px solid var(--c);display:grid;place-items:center;font-weight:900;font-size:18px;color:var(--c);background:#fff}
+.big.on{background:var(--c);color:#fff}
+.big svg{width:24px;height:24px}
+.nm{font-weight:800;font-size:16px;color:var(--head);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+.dots{display:flex;gap:0;margin-top:5px;align-items:center}
+.dot{width:22px;height:22px;display:grid;place-items:center}
+.dot i{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--c);background:#fff;display:block}
+.dot.on i{background:var(--c)}
+.dot.half i{background:var(--c);opacity:.45}
+.dot.today i{width:17px;height:17px;box-shadow:0 0 0 2px #fff inset}
+.dot.today{position:relative}.dot.today::after{content:'';position:absolute;width:21px;height:21px;border-radius:50%;border:1.5px solid var(--c)}
+.cnt{font-weight:900;color:var(--berry);font-size:13px;margin-left:8px}
+.minus{width:26px;height:26px;border-radius:50%;border:2px solid var(--c);color:var(--c);font-weight:900;font-size:16px;line-height:20px;background:#fff}
+.st{text-align:center;line-height:1.1}
+.st b{font-size:22px;font-weight:900;color:var(--head);display:inline-flex;align-items:center;gap:3px}
+.st small{display:block;font-size:11.5px;color:var(--mute);font-weight:700;margin-top:2px}
+.fl{width:18px;height:22px}
+.foot{display:flex;align-items:baseline;margin:10px 4px 6px}
+.foot b{font-weight:900;color:var(--berry);flex:1;font-size:14px}
+.foot i{font:italic 700 19px var(--script);color:var(--berry)}
+.bar{height:12px;border-radius:7px;background:var(--soft);border:1.5px solid var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--pink2);border-radius:7px;transition:width .3s}
+.empty{text-align:center;color:var(--mute);padding:18px 10px}
+.info{font-size:12.5px;color:var(--mute);margin:3px 2px 8px}
+.ch{position:relative;border:2px solid var(--line);border-radius:18px;padding:9px 10px 8px 18px;margin-bottom:8px;background:#fff;display:grid;grid-template-columns:auto 1fr;gap:2px 8px}
+.ch::before{content:'';position:absolute;left:6px;top:12px;bottom:12px;width:4px;border-radius:2px;background:var(--c)}
+.ch .h{grid-column:1/3;display:flex;align-items:center;gap:6px}
+.ch .h b{font-weight:800;font-size:15.5px;color:var(--head);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ch .h span{font-size:11.5px;color:var(--mute)}
+.sh{width:24px;height:24px;border-radius:50%;border:1.5px solid var(--line);color:var(--berry);font-weight:900;font-size:13px;line-height:20px;background:#fff}
+.g21{display:grid;grid-template-columns:repeat(7,26px);gap:4px 3px;margin-top:4px}
+.g21 button{width:25px;height:25px;border-radius:50%;border:1.5px solid var(--line);font-size:11px;font-weight:800;color:var(--mute);background:#fff}
+.g21 .done{background:var(--c);border-color:var(--c);color:#fff}
+.g21 .miss{background:var(--line);color:var(--mute)}
+.g21 .today{border:2.5px solid var(--berry);color:var(--berry)}
+.g21 .future{opacity:.75;cursor:default}
+.cs{text-align:center;align-self:center}
+.cs b{display:block;font-size:30px;font-weight:900;color:var(--head);line-height:1}
+.cs small{display:block;color:var(--mute);font-size:11.5px;margin:2px 0 6px}
+.cs em{display:block;font-style:normal;font-weight:900;color:var(--red);font-size:12.5px}
+.cs .lk{display:flex;justify-content:space-between;margin-top:6px;gap:10px}
+.lk button{font-size:12px;font-weight:800;color:var(--mute)}.lk button.del{color:var(--red)}
+.lk button.arm{color:#fff;background:var(--red);border-radius:10px;padding:0 6px}
+.newc{width:100%;border:2px solid var(--pink2);border-radius:20px;padding:10px;font-weight:800;color:var(--berry);background:#fff;font-size:14px}
+input.t{width:100%;border:1.5px solid var(--line);border-radius:16px;padding:6px 12px;background:#fff;font-weight:800;font-size:14px;user-select:text;-webkit-user-select:text}
+input.t:focus{outline:2px solid var(--pink2)}
+.set h3{font:italic 700 21px var(--script);color:var(--berry);margin:12px 2px 4px}
+.srow{display:grid;grid-template-columns:14px 1fr 70px 34px;gap:8px;align-items:center;margin-bottom:6px}
+.srow i{width:12px;height:12px;border-radius:50%;background:var(--c)}
+.srow input.g{width:70px;text-align:center}
+.x{font-weight:900;color:var(--mute);height:30px;border-radius:12px}
+.x.arm{background:var(--red);color:#fff;font-size:12px}
+.lnk{font-weight:800;color:var(--berry);font-size:14px;padding:4px 2px}
+.sm{border:1.5px solid var(--line);border-radius:16px;padding:4px 12px;font-weight:800;font-size:13px;background:#fff;color:var(--berry)}
+.ln{display:flex;align-items:center;gap:8px;margin:7px 2px}
+.ln>span:first-child{width:130px;color:var(--mute);font-size:13.5px;font-weight:700}
+.sw{width:24px;height:24px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1.5px var(--line)}
+.sw.on{box-shadow:0 0 0 2.5px var(--ink)}
+.tog{border-radius:16px;padding:3px 14px;font-weight:800;font-size:13px;background:var(--soft);border:1.5px solid var(--line)}
+.tog.on{background:var(--pink2);color:#fff;border-color:var(--pink2)}
+.msg{color:var(--red);font-weight:800;font-size:12.5px;min-height:16px;margin:4px 2px}
+.tip{font-size:12px;color:var(--mute);margin:8px 2px 0}
+hr{border:0;border-top:2px dashed var(--line);margin:12px 0}
+</style>
+</head>
+<body>
+<button class="mini" id="mini" aria-label="Alışkanlıklar" data-surukle>
+  <svg viewBox="0 0 62 66" aria-hidden="true"><rect x="5" y="8" width="52" height="56" rx="10" fill="#fff" style="stroke:var(--pink2)" stroke-width="3.5"/><rect x="20" y="3" width="22" height="10" rx="5" style="fill:var(--pink2)"/><g style="stroke:var(--pink2)" stroke-width="3" fill="none" stroke-linecap="round"><rect x="14" y="22" width="9" height="9" rx="2.5"/><path d="M16 26.5l2 2 4-4.5"/><rect x="14" y="36" width="9" height="9" rx="2.5"/><path d="M16 40.5l2 2 4-4.5"/><rect x="14" y="50" width="9" height="9" rx="2.5"/><path d="M29 26.5h17M29 40.5h17M29 54.5h17" style="stroke:var(--pink)"/></g></svg>
+  <span class="badge" id="badge"></span>
+</button>
+<section class="panel" id="panel">
+  <header class="ph" data-surukle><svg viewBox="0 0 30 32" aria-hidden="true"><rect x="2" y="4" width="26" height="27" rx="5" fill="#fff" style="stroke:var(--pink2)" stroke-width="2"/><rect x="9" y="1" width="12" height="6" rx="3" style="fill:var(--pink2)"/><g style="stroke:var(--pink2)" stroke-width="1.8" fill="none"><rect x="7" y="11" width="5" height="5" rx="1.5"/><rect x="7" y="20" width="5" height="5" rx="1.5"/><path d="M15 13.5h8M15 22.5h8" style="stroke:var(--pink)"/></g></svg><b id="title">Alışkanlıklarım</b><button id="goSet">Ayarlar</button><button id="close">Küçült</button></header>
+  <div class="pb" id="pb"></div>
+</section>
+<script>
+{
+const COLS=['#ec968f','#54b2e8','#60c496','#b068c4','#f2c448','#f08cbe'];
+const TONES=[['pembe','#e58fb1'],['mavi','#8cb6e4'],['yesil','#8ec69e'],['sari','#ecc86e'],['lila','#b89ce0']];
+const T={tr:{Title:'Alışkanlıklarım',Settings:'Ayarlar',Minimize:'Küçült',Last7:'son 7 gün',Streak:'gün seri',Back:'‹ Alışkanlıklara dön',MyHabits:'Alışkanlıkların',
+ EditInfo:'İsme dokun, yaz, Enter’a bas. Sağdaki kutu günlük hedef: 8 kez dersen her dokunuş bir sayar.',Times:'kez',AddNew:'+ yeni alışkanlık ekle',Look:'Görünüm',Colour:'Renk',Bob:'Kenarda sallanma',
+ Language:'Dil',LangName:'Türkçe',On:'Açık',Off:'Kapalı',Tip:'İpucu: dünü unuttuysan küçük noktasına dokunman yeter.',TabToday:'Bugün',Tab21:'21 gün',ChHead:'21 gün kuralı',
+ ChInfo:'Her nokta bir gün. Yaptığın günün noktasına dokun, 21 günü doldur!',ChNew:'+ 21 günlük yeni hedef başlat (ör. Sigarasız gün)',ChDays:'gün tamam',ChRestart:'baştan başla',ChDel:'sil',ChSure:'emin misin?',
+ ChEarlier:'Başlangıcı bir gün geri al (önceden başladıysan)',ChLater:'Başlangıcı bir gün ileri al',Progress:'Bugün {n}/{t} tamam',Msg0:'Haydi, ilk tiki atalım!',Msg1:'Güzel gidiyorsun!',Msg2:'Az kaldı, bitir şunu!',Msg3:'Hepsi tamam, harikasın!',
+ Empty:'Henüz alışkanlık yok. Ayarlar’dan ekleyebilirsin.',Best:'En uzun seri: {b} gün',DelArm:'Sil?',DelHint:'Silmek için × işaretine bir daha bas. Geçmişi de silinir.',Full:'En fazla 6 alışkanlık olabilir.',
+ ChStart:'{d} {m} başladı',ChDay:'Bugün {d}. gün',ChStreak:'{n} gündür üst üste',ChDone:'Tamamlandı, harikasın!',ChOver:'21 gün bitti, baştan başla?',ChName:'Hedefin adı, Enter',ChFull:'En fazla 3 hedef olabilir.',
+ Quit:'Widget’ı kapat',Def:['Su iç (bardak)','Kitap oku','Spor yap','Erken uyu'],
+ M:['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'],MS:['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'],
+ D:['Pazar','Pazartesi','Salı','Çarşamba','Perşembe','Cuma','Cumartesi'],DM:['Pz','Pt','Sa','Ça','Pe','Cu','Ct'],DateFmt:'{d} {M}, {W}',Tick:'Tıkla, bugünü işaretle',Minus:'Bir azalt'},
+en:{Title:'My Habits',Settings:'Settings',Minimize:'Hide',Last7:'last 7 days',Streak:'day streak',Back:'‹ Back to habits',MyHabits:'Your habits',
+ EditInfo:'Tap a name, type, press Enter. The box on the right is the daily goal: with 8× each tap counts one.',Times:'×',AddNew:'+ add a new habit',Look:'Look',Colour:'Colour',Bob:'Gentle bobbing',
+ Language:'Language',LangName:'English',On:'On',Off:'Off',Tip:'Tip: forgot yesterday? Just tap its little dot.',TabToday:'Today',Tab21:'21 days',ChHead:'The 21-day rule',
+ ChInfo:'Each dot is a day. Tap the dot of every day you did it, fill all 21!',ChNew:'+ start a new 21-day goal (e.g. Smoke-free day)',ChDays:'days done',ChRestart:'start over',ChDel:'delete',ChSure:'sure?',
+ ChEarlier:'Move the start one day back (if you began earlier)',ChLater:'Move the start one day forward',Progress:'{n}/{t} done today',Msg0:'Let’s get the first tick!',Msg1:'Nice going!',Msg2:'Almost there!',Msg3:'All done, you are amazing!',
+ Empty:'No habits yet. Add some in Settings.',Best:'Longest streak: {b} days',DelArm:'Delete?',DelHint:'Tap × again to delete. Its history goes too.',Full:'You can have up to 6 habits.',
+ ChStart:'started {m} {d}',ChDay:'Today is day {d}',ChStreak:'{n} days in a row',ChDone:'Completed, amazing!',ChOver:'21 days are up, start over?',ChName:'Name your goal, Enter',ChFull:'You can have up to 3 goals.',
+ Quit:'Close the widget',Def:['Drink water (glasses)','Read a book','Exercise','Sleep early'],
+ M:['January','February','March','April','May','June','July','August','September','October','November','December'],MS:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],
+ D:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],DM:['Su','Mo','Tu','We','Th','Fr','Sa'],DateFmt:'{W}, {M} {d}',Tick:'Click to tick today',Minus:'One less'}};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const key=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const noon=(d=new Date())=>{const x=new Date(d);x.setHours(12,0,0,0);return x};
+const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return noon(x)};
+const parse=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d,12)};
+const dnum=k=>Math.round(parse(k).getTime()/864e5);
+const uid=()=>Math.random().toString(36).slice(2,9);
+let S;try{S=JSON.parse(localStorage.getItem('ad-veri'))}catch(e){}
+let L=()=>T[S.lang]||T.tr;
+if(!S||!Array.isArray(S.h)){S={lang:'tr',tone:'pembe',bob:true,h:[],ch:[]};T.tr.Def.forEach((n,i)=>S.h.push({id:uid(),n,g:i===0?8:1,d:{}}))}
+const save=()=>{try{localStorage.setItem('ad-veri',JSON.stringify(S))}catch(e){}};
+const f=(k,o)=>L()[k].replace(/\{(\w)\}/g,(_,c)=>o[c]??'');
+let open=false,view='today',arm=null,chArm=null,msg='',adding=false;
+const cnt=(h,k)=>h.d[k]||0, ok=(h,k)=>cnt(h,k)>=h.g;
+function streak(h){let t=noon();if(!ok(h,key(t)))t=add(t,-1);let n=0;while(ok(h,key(t))){n++;t=add(t,-1)}return n}
+function best(h){const ns=Object.keys(h.d).filter(k=>ok(h,k)).map(dnum).sort((a,b)=>a-b);let b=0,r=0,p=null;for(const x of ns){r=(p!==null&&x===p+1)?r+1:1;if(r>b)b=r;p=x}return b}
+const flame=on=>on?'<svg class="fl" viewBox="0 0 18 22"><path d="M9 1c1 4 6 6 6 12a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3 0-3-1-6 1-9z" fill="#f59a3c"/><path d="M9 11c.6 2 3 3 3 6a3 3 0 0 1-6 0c0-2 2-3 3-6z" fill="#fcd25b"/></svg>':'<svg class="fl" viewBox="0 0 18 22"><path d="M9 2c3 5 6 8 6 12a6 6 0 0 1-12 0c0-4 3-7 6-12z" fill="#f6dce7"/></svg>';
+function today(){
+  const t=noon(),tk=key(t),Lx=L();
+  let h=`<div class="top"><h2>${esc(f('DateFmt',{d:t.getDate(),M:Lx.M[t.getMonth()],W:Lx.D[t.getDay()]}))}</h2>${tabs()}</div>`;
+  if(!S.h.length)return h+`<div class="empty">${esc(Lx.Empty)}</div>`;
+  h+=`<div class="wk">${[6,5,4,3,2,1,0].map(i=>`<span>${Lx.DM[add(t,-i).getDay()]}</span>`).join('')}<em>${esc(Lx.Last7)}</em></div>`;
+  let nd=0;
+  S.h.forEach((x,i)=>{const c=COLS[i%COLS.length],n=cnt(x,tk),done=n>=x.g,sk=streak(x);if(done)nd++;
+    const big=x.g>1?(done?`<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`:n||''):(done?`<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`:'');
+    const dots=[6,5,4,3,2,1,0].map(j=>{const k=key(add(t,-j)),v=cnt(x,k);return`<button class="dot${v>=x.g?' on':v>0?' half':''}${j===0?' today':''}" data-dot="${i}" data-k="${k}" aria-label="${k}"><i></i></button>`}).join('');
+    h+=`<div class="row${done?' done':''}" style="--c:${c}"><button class="big${done?' on':''}" data-tick="${i}" title="${esc(Lx.Tick)}">${big}</button>
+      <div><div class="nm" data-tick="${i}">${esc(x.n)}</div><div class="dots">${dots}${x.g>1?`<span class="cnt">${n}/${x.g}</span>`:''}</div></div>
+      <div>${x.g>1&&n>0?`<button class="minus" data-minus="${i}" title="${esc(Lx.Minus)}">−</button>`:''}</div>
+      <div class="st" title="${esc(f('Best',{b:best(x)}))}"><b>${flame(sk>0)}${sk}</b><small>${esc(Lx.Streak)}</small></div></div>`});
+  const tot=S.h.length,m=nd===tot?Lx.Msg3:nd===0?Lx.Msg0:tot-nd===1?Lx.Msg2:Lx.Msg1;
+  h+=`<div class="foot"><b>${esc(f('Progress',{n:nd,t:tot}))}</b><i>${esc(m)}</i></div><div class="bar"><i style="width:${Math.round(nd/tot*100)}%"></i></div><p class="tip">${esc(Lx.Tip)}</p>`;
+  return h;
+}
+const tabs=()=>`<div class="tabs"><button id="tToday" class="${view==='today'?'on':''}">${esc(L().TabToday)}</button><button id="t21" class="${view==='21'?'on':''}">${esc(L().Tab21)}</button></div>`;
+function twentyone(){
+  const Lx=L(),tn=dnum(key(noon()));
+  let h=`<div class="top"><h2>${esc(Lx.ChHead)}</h2>${tabs()}</div><div class="info">${esc(Lx.ChInfo)}</div>`;
+  S.ch.forEach((c,i)=>{const col=COLS[(i+2)%COLS.length],ti=tn-dnum(c.s)+1;let n=0,cells='';
+    for(let d=1;d<=21;d++){let st=c.days[d]?'done':d===ti?'today':d<ti?'miss':'future';if(c.days[d])n++;cells+=`<button class="${st}" data-cd="${i}" data-d="${d}">${d}</button>`}
+    let run=0,d=Math.min(ti,21);if(!c.days[d])d--;while(d>=1&&c.days[d]){run++;d--}
+    const sd=parse(c.s),stt=n===21?Lx.ChDone:ti>21?Lx.ChOver:run>=2?f('ChStreak',{n:run}):f('ChDay',{d:Math.max(1,ti)});
+    const a=k=>chArm&&chArm.i===i&&chArm.k===k;
+    h+=`<div class="ch" style="--c:${col}"><div class="h"><b>${esc(c.n)}</b><span>${esc(f('ChStart',{d:sd.getDate(),m:Lx.MS[sd.getMonth()]}))}</span><button class="sh" data-sh="${i}" data-dir="-1" title="${esc(Lx.ChEarlier)}">‹</button><button class="sh" data-sh="${i}" data-dir="1" title="${esc(Lx.ChLater)}">›</button></div>
+    <div class="g21">${cells}</div><div class="cs"><b>${n}/21</b><small>${esc(Lx.ChDays)}</small><em>${esc(stt)}</em><div class="lk"><button data-re="${i}" class="${a('re')?'arm':''}">${esc(a('re')?Lx.ChSure:Lx.ChRestart)}</button><button data-cdel="${i}" class="del${a('del')?' arm':''}">${esc(a('del')?Lx.ChSure:Lx.ChDel)}</button></div></div></div>`});
+  h+=adding?`<input class="t" id="chIn" maxlength="40" placeholder="${esc(Lx.ChName)}">`:S.ch.length<3?`<button class="newc" id="chNew">${esc(Lx.ChNew)}</button>`:`<div class="info">${esc(Lx.ChFull)}</div>`;
+  return h;
+}
+function settings(){
+  const Lx=L();
+  let h=`<button class="lnk" id="back">${esc(Lx.Back)}</button><div class="set"><h3>${esc(Lx.MyHabits)}</h3><div class="info">${esc(Lx.EditInfo)}</div>`;
+  S.h.forEach((x,i)=>{h+=`<div class="srow" style="--c:${COLS[i%COLS.length]}"><i></i><input class="t" data-ren="${i}" value="${esc(x.n)}" maxlength="40"><input class="t g" data-goal="${i}" type="number" min="1" max="30" value="${x.g}" title="${esc(Lx.Times)}"><button class="x${arm===i?' arm':''}" data-del="${i}">${arm===i?esc(Lx.DelArm):'×'}</button></div>`});
+  h+=S.h.length<6?`<div class="srow" style="--c:var(--line)"><i></i><input class="t" id="newH" maxlength="40" placeholder="${esc(Lx.AddNew)}"></div>`:'';
+  h+=`<div class="msg">${esc(msg)}</div><hr><h3>${esc(Lx.Look)}</h3>
+  <div class="ln"><span>${esc(Lx.Colour)}</span>${TONES.map(([n,c])=>`<button class="sw${S.tone===n?' on':''}" data-tone="${n}" style="background:${c}" aria-label="${n}"></button>`).join('')}</div>
+  <div class="ln"><span>${esc(Lx.Bob)}</span><button class="tog${S.bob?' on':''}" id="bob">${esc(S.bob?Lx.On:Lx.Off)}</button></div>
+  <div class="ln"><span>${esc(Lx.Language)}</span><button class="tog on" id="lang">${esc(Lx.LangName)}</button></div>
+  <hr><button class="sm" id="quit">${esc(Lx.Quit)}</button></div>`;
+  return h;
+}
+function render(){
+  const tk=key(noon()),left=S.h.filter(x=>!ok(x,tk)).length,b=$('badge');
+  b.textContent=S.h.length?(left?String(left):'✓'):'';b.classList.toggle('ok',S.h.length>0&&!left);
+  document.documentElement.dataset.tone=S.tone;document.body.classList.toggle('nobob',!S.bob);document.documentElement.lang=S.lang;
+  $('title').textContent=L().Title;$('goSet').textContent=L().Settings;$('close').textContent=L().Minimize;
+  document.body.classList.toggle('open',open);
+  if(open){const a=document.activeElement,id=a&&(a.id||a.dataset.ren||a.dataset.goal);$('pb').innerHTML=view==='set'?settings():view==='21'?twentyone():today();
+    if($('chIn'))$('chIn').focus();fit()}
+  else fit();
+}
+// Pencere icerige gore boyutlanir (Windows'taki gibi)
+let lastH=0;
+function fit(){
+  if(!window.masaustu)return;
+  if(!open){lastH=0;masaustu.yer(96,100,false);return}
+  const h=Math.ceil(84+$('panel').offsetHeight+10);if(h===lastH)return;lastH=h;masaustu.yer(440,h,true);
+}
+function setOpen(v){open=v;arm=null;chArm=null;msg='';adding=false;if(v)view=view==='set'?'today':view;render()}
+document.addEventListener('click',e=>{
+  const el=e.target.closest('button,[data-tick]');if(!el)return;const d=el.dataset;
+  if(el.id==='mini'){setOpen(!open);return}
+  if(el.id==='close'){setOpen(false);return}
+  if(el.id==='goSet'){view=view==='set'?'today':'set';arm=null;msg='';render();return}
+  if(el.id==='back'){view='today';render();return}
+  if(el.id==='tToday'){view='today';render();return}
+  if(el.id==='t21'){view='21';render();return}
+  const tk=key(noon());
+  if(d.tick!==undefined){const x=S.h[+d.tick];const n=cnt(x,tk);x.d[tk]=x.g>1?Math.min(n+1,x.g*3):(n?0:1);if(!x.d[tk])delete x.d[tk];save();render();return}
+  if(d.minus!==undefined){const x=S.h[+d.minus];const n=cnt(x,tk);if(n>1)x.d[tk]=n-1;else delete x.d[tk];save();render();return}
+  if(d.dot!==undefined){const x=S.h[+d.dot],k=d.k,n=cnt(x,k);if(n>=x.g)delete x.d[k];else x.d[k]=x.g;save();render();return}
+  if(d.cd!==undefined){const c=S.ch[+d.cd],dd=+d.d,ti=dnum(tk)-dnum(c.s)+1;if(dd>ti)return;if(c.days[dd])delete c.days[dd];else c.days[dd]=1;save();render();return}
+  if(d.sh!==undefined){const c=S.ch[+d.sh],dir=+d.dir,st=dnum(c.s),tn=dnum(tk);if(dir>0&&st>=tn)return;if(dir<0&&tn-st>=60)return;
+    c.s=key(add(parse(c.s),dir));const nd={};for(const k in c.days){const j=+k-dir;if(j>=-90&&j<=111)nd[j]=1}c.days=nd;save();render();return}
+  if(d.re!==undefined||d.cdel!==undefined){const i=+(d.re??d.cdel),k=d.re!==undefined?'re':'del';
+    if(chArm&&chArm.i===i&&chArm.k===k){chArm=null;if(k==='re'){S.ch[i].s=tk;S.ch[i].days={}}else S.ch.splice(i,1);save()}else{chArm={i,k};setTimeout(()=>{if(chArm&&chArm.i===i&&chArm.k===k){chArm=null;render()}},5000)}render();return}
+  if(el.id==='chNew'){adding=true;render();return}
+  if(d.del!==undefined){const i=+d.del;if(arm===i){S.h.splice(i,1);arm=null;msg='';save()}else{arm=i;msg=L().DelHint;setTimeout(()=>{if(arm===i){arm=null;msg='';render()}},5000)}render();return}
+  if(d.tone){S.tone=d.tone;save();render();return}
+  if(el.id==='bob'){S.bob=!S.bob;save();render();return}
+  if(el.id==='lang'){S.lang=S.lang==='tr'?'en':'tr';save();render();return}
+  if(el.id==='quit'){window.masaustu&&masaustu.kapat();return}
+});
+document.addEventListener('keydown',e=>{
+  const t=e.target;
+  if(e.key==='Escape'){if(adding){adding=false;render()}else if(open)setOpen(false);return}
+  if(e.key!=='Enter')return;
+  if(t.id==='chIn'){const v=t.value.trim();adding=false;if(v&&S.ch.length<3){S.ch.push({id:uid(),n:v,s:key(noon()),days:{}});save()}render();return}
+  if(t.id==='newH'){const v=t.value.trim();if(!v)return;if(S.h.length>=6){msg=L().Full;render();return}S.h.push({id:uid(),n:v,g:1,d:{}});save();render();$('newH')&&$('newH').focus();return}
+  if(t.dataset.ren!==undefined){const v=t.value.trim();if(v){S.h[+t.dataset.ren].n=v;save()}render();return}
+  if(t.dataset.goal!==undefined){const g=Math.max(1,Math.min(30,parseInt(t.value)||1));S.h[+t.dataset.goal].g=g;save();render();return}
+});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.goal!==undefined){const g=Math.max(1,Math.min(30,parseInt(t.value)||1));S.h[+t.dataset.goal].g=g;save();render()}});
+// gun degisince yenile
+let lastDay=key(noon());setInterval(()=>{const k=key(noon());if(k!==lastDay){lastDay=k;render()}},60000);
+window.__acKapa=()=>setOpen(!open);
+render();
+if(window.ResizeObserver)new ResizeObserver(()=>fit()).observe($('panel'));
+if(document.fonts)document.fonts.ready.then(()=>{lastH=0;fit()});
+}
+</script>
+</body>
+</html>
