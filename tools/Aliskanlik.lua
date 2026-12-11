@@ -15,7 +15,14 @@ local chArm = nil     -- {c=, kind='re'|'del', at=}
 MAXC = 3
 
 MAXS = 6
-SLOTCOL = {'236,150,143', '84,178,232', '96,196,150', '176,104,196', '242,196,72', '240,140,190'}
+SLOTCOL_P = {'236,150,143', '84,178,232', '96,196,150', '176,104,196', '242,196,72', '240,140,190'}
+-- Sade (Grafit) aliskanlik renkleri: acik ve koyu mod
+SLOTCOL_SA = {'224,98,61', '47,134,214', '30,158,102', '126,92,196', '201,142,10', '208,81,127'}
+SLOTCOL_SK = {'255,138,101', '100,181,246', '94,224,160', '179,157,219', '255,213,79', '244,143,177'}
+function slotcol()
+  if SKIN:GetVariable('Style') ~= 'sade' then return SLOTCOL_P end
+  return SKIN:GetVariable('Mode') == 'koyu' and SLOTCOL_SK or SLOTCOL_SA
+end
 
 THEMES = {'pembe','mavi','yesil','sari','lila'}
 -- Tasarim (pastel / sade) x mod (acik / koyu) x renk: build.py bu tabloyu tools/tema.py'den doldurur
@@ -305,7 +312,7 @@ function Draw()
   for r = 1, MAXS do
     local s = rows[r]
     if s then
-      local col = SLOTCOL[s]
+      local col = slotcol()[s]
       local isDone = ok(s, tk)
       if isDone then nd = nd + 1 end
       local cnt = done[s][tk] or 0
@@ -382,7 +389,7 @@ function Draw()
     local ch = chal[c]
     if ch then
       local ti = todayN - dayNum(ch.start) + 1
-      local col = SLOTCOL[(c + 1) % #SLOTCOL + 1]
+      local col = slotcol()[(c + 1) % 6 + 1]
       local cnt = 0
       for d = 1, 21 do
         local st

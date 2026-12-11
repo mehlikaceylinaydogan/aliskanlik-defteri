@@ -8,6 +8,7 @@ Windows'taki Alışkanlık Defteri'nin Mac ve Linux sürümü. Ek bir widget pro
 - Alışkanlığa dokun, bugün için işaretlensin. Son 7 günün noktaları, 🔥 seri, günlük ilerleme çubuğu.
 - Sayaçlı alışkanlıklar (ör. günde 8 bardak su) ve **21 gün** sayfası (ör. sigarasız gün).
 - Ayarlar'dan en fazla 6 alışkanlık, 5 renk, Türkçe / English.
+- İki tasarım: **Pastel** (süslü, el yazısı başlıklı) ya da **Sade** (antrasit zemin, tek canlı vurgu rengi). İkisinde de **Açık / Koyu** mod. Ayarlardan seçilir; notların ve ayarların aynen kalır.
 
 ## 🍎 Mac'e kurulum (2 dakika)
 

@@ -8,6 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 from dil import inc
 import tema
+from rozet import rozet
 
 FONTS = os.environ.get('FONTS', '/mnt/project-files/masaustu-ortak/web/fonts')
 out = '/tmp/al/out'
@@ -81,6 +82,10 @@ for st in tema.STYLES:
     for md in tema.MODES:
         for th in THEMES:
             icon(st, md, th).save(f'{base}/{R}/Images/aliskanlik{tema.img_sfx(st, md, th)}.png')
+            if st == 'sade':  # baslik rozeti (Grafit)
+                bas = Image.new('RGBA', (28, 30), (0, 0, 0, 0))
+                bas.alpha_composite(rozet('pano', tema.TONE['sade', md][th][0], 28), (0, 1))
+                bas.save(f'{base}/{R}/Images/bas{tema.img_sfx(st, md, th)}.png')
 
 # ---------- ini ----------
 S = []
@@ -93,10 +98,10 @@ def sec(name, **kv):
 OY = 70  # panel starts below the mini icon
 
 
-def pill(name, group, x, y, w, text, action, fill='#PillF#', hover='#PillH#', color='#HeadInk#', h=28, size=9):
-    sec(name + 'Bg', Meter='Shape', X=x, Y=y + OY, Shape=f'Rectangle 0.5,0.5,{w},{h},#PillR# | Fill Color {fill} | Stroke Color #PillS# | StrokeWidth 1',
-        MouseOverAction=f'[!SetOption {name}Bg Shape "Rectangle 0.5,0.5,{w},{h},#PillR# | Fill Color {hover} | Stroke Color #PillS# | StrokeWidth 1"][!UpdateMeter {name}Bg][!Redraw]',
-        MouseLeaveAction=f'[!SetOption {name}Bg Shape "Rectangle 0.5,0.5,{w},{h},#PillR# | Fill Color {fill} | Stroke Color #PillS# | StrokeWidth 1"][!UpdateMeter {name}Bg][!Redraw]',
+def pill(name, group, x, y, w, text, action, fill='#PillF#', hover='#PillH#', color='#HeadInk#', h=28, size=9, stroke='#BodyS#'):
+    sec(name + 'Bg', Meter='Shape', X=x, Y=y + OY, Shape=f'Rectangle 0.5,0.5,{w},{h},#PillR# | Fill Color {fill} | Stroke Color {stroke} | StrokeWidth 1',
+        MouseOverAction=f'[!SetOption {name}Bg Shape "Rectangle 0.5,0.5,{w},{h},#PillR# | Fill Color {hover} | Stroke Color {stroke} | StrokeWidth 1"][!UpdateMeter {name}Bg][!Redraw]',
+        MouseLeaveAction=f'[!SetOption {name}Bg Shape "Rectangle 0.5,0.5,{w},{h},#PillR# | Fill Color {fill} | Stroke Color {stroke} | StrokeWidth 1"][!UpdateMeter {name}Bg][!Redraw]',
         LeftMouseUpAction=action, DynamicVariables=1, Group=group, Hidden=1)
     sec(name, Meter='String', MeterStyle='StyTxt', X=x + w // 2, Y=y + OY + h // 2, StringAlign='CenterCenter', FontWeight='#W8#', FontSize=size,
         FontColor=color, Text=text, Group=group)
@@ -183,15 +188,15 @@ shp = {'Shape': f'Rectangle 1.5,{OY + 1.5},397,(#PanelH#-3),#PanelR# | Fill Colo
        'Shape2': f'Rectangle 2,{OY + 2},396,58,#HeadR# | Fill Color #HeadBg# | StrokeWidth 0',
        'Shape3': f'Rectangle 2,{OY + 30},396,30 | Fill Color #HeadBg# | StrokeWidth 0',
        # sade: dalgali kenar yerine ince cizgi
-       'Shape4': f'Line 2,{OY + 60},398,{OY + 60} | Stroke Color #Line#,(255-#ScA#) | StrokeWidth 1'}
+       'Shape4': f'Line 2,{OY + 60},398,{OY + 60} | Stroke Color #HeadLine#,(255-#ScA#) | StrokeWidth 1'}
 for n in range(29):
     shp[f'Shape{n + 5}'] = f'Ellipse {7 + n * 14},{OY + 60},7,6 | Fill Color #Pink#,#ScA# | StrokeWidth 0'
 sec('MeterBg', Meter='Shape', X=0, Y=0, DynamicVariables=1, Group='Panel', Hidden=1, **shp)
-sec('MeterHeadIcon', Meter='Image', ImageName='#@#Images\\aliskanlik#ImgSfx#.png', X=14, Y=OY + 13, W=28, H=30, AntiAlias=1,
+sec('MeterHeadIcon', Meter='Image', ImageName='#@#Images\\#HeadImg#.png', X=14, Y=OY + 13, W=28, H=30, AntiAlias=1,
     DynamicVariables=1, Group='Panel', Hidden=1)
-script('MeterTitle', '#TitleX#', f'({OY}+31)', '#T_Title#', 'Panel', size=19, color='#HeadInk#', StringAlign='LeftCenter')
-pill('BtnSet', 'Panel', 254, 16, 66, '#T_Settings#', act("Show('set')"))
-pill('BtnClose', 'Panel', 326, 16, 62, '#T_Minimize#', act("Show('mini')"))
+script('MeterTitle', '#TitleX#', f'({OY}+31)', '#T_Title#', 'Panel', size=19, color='#HeadFg#', StringAlign='LeftCenter')
+pill('BtnSet', 'Panel', 254, 16, 66, '#T_Settings#', act("Show('set')"), color='#HeadFg#', stroke='#PillS#')
+pill('BtnClose', 'Panel', 326, 16, 62, '#T_Minimize#', act("Show('mini')"), color='#HeadFg#', stroke='#PillS#')
 
 # ---------- tabs: today / 21 days ----------
 sec('MeterTabs', Meter='Shape', X=232, Y=OY + 70, Shape='Rectangle 0,0,154,26,#TabR# | Fill Color #Soft# | Stroke Color #Frame# | StrokeWidth 1.5',
@@ -208,7 +213,7 @@ DOTX = [70 + 20 * k for k in range(7)]
 for k in range(7):
     txt(f'MeterW{k + 1}', G, DOTX[k], 106, f'#W{k + 1}#', StringAlign='CenterCenter', FontSize=7, FontWeight='#W8#',
         FontColor='#Berry#' if k == 6 else '#Mute#')
-txt('MeterLast7', G, DOTX[6] + 16, 106, '#T_Last7#', StringAlign='LeftCenter', FontSize=7, FontColor='#Mute#')
+txt('MeterLast7', G, DOTX[6] + 16, 106, '#T_Last7#', StringAlign='LeftCenter', FontSize=7, FontColor='#Mute#', FontFace='#FontMono#', StringCase='#Case#')
 check = 'Path Chk | StrokeWidth 3 | Stroke Color #OnAcc#,#R{r}K# | Fill Color 0,0,0,0 | StrokeStartCap Round | StrokeEndCap Round | StrokeLineJoin Round'
 for r in range(1, 7):
     y = 118 + 56 * (r - 1)
@@ -240,7 +245,7 @@ for r in range(1, 7):
         DynamicVariables=1, Group=g, Hidden=1, ToolTipText=f'#R{r}B#')
     txt(f'MeterR{r}St', g, 318, y + 19, f'#R{r}S#', StringAlign='LeftCenter', FontSize=14, FontWeight='#W9#', FontColor='#HeadInk#',
         ToolTipText=f'#R{r}B#')
-    txt(f'MeterR{r}StL', g, 296, y + 38, '#T_Streak#', StringAlign='LeftCenter', FontSize=7.5, FontColor='#Mute#')
+    txt(f'MeterR{r}StL', g, 296, y + 38, '#T_Streak#', StringAlign='LeftCenter', FontSize=7.5, FontColor='#Mute#', FontFace='#FontMono#', StringCase='#Case#')
 txt('MeterEmpty', 'Empty', 200, 130, '#T_Empty#', W=360, ClipString=2, StringAlign='CenterCenter', FontSize=9, FontColor='#Mute#')
 # footer: today's progress
 FY = '(#FootY#+%d)'
@@ -303,7 +308,7 @@ txt('MeterBobL', G, 20, 584, '#T_Bob#', StringAlign='LeftCenter', FontSize=9.5)
 pill('BtnBob', G, 150, 570, 70, '#BobTxt#', act('ToggleBob()'), fill='#Soft#', hover='#Pink#', color='#Berry#')
 txt('MeterLangL', G, 20, 622, '#T_Language#', StringAlign='LeftCenter', FontSize=9.5)
 pill('BtnLang', G, 150, 608, 90, '#T_LangName#', act('ToggleLang()'), fill='#Soft#', hover='#Pink#', color='#Berry#')
-txt('MeterTip', G, 20, 650, '#T_Tip#', W=360, ClipString=1, FontSize=8, FontColor='#Mute#')
+txt('MeterTip', G, 20, 650, '#T_Tip#', W=360, ClipString=1, FontSize=8, FontColor='#Mute#', FontFace='#FontMono#', StringCase='#Case#')
 
 # ---------- 21 DAYS: a dot for each day ----------
 G = 'Ch'

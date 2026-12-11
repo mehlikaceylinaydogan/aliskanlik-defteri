@@ -19,18 +19,6 @@
 :root[data-style=pastel][data-mode=koyu][data-tone=yesil]{--pink:#2f5240;--pink2:#8ec69e;--berry:#96d3a8}
 :root[data-style=pastel][data-mode=koyu][data-tone=sari]{--pink:#5a4a22;--pink2:#ecc86e;--berry:#f0cf72}
 :root[data-style=pastel][data-mode=koyu][data-tone=lila]{--pink:#47385f;--pink2:#b89ce0;--berry:#c4a9ee}
-:root[data-style=sade][data-mode=acik]{--ink:#2b3038;--head:#12161c;--red:#b42318;--mute:#7d8591;--line:#e2e5e9;--soft:#f1f3f5;--paper:#f7f8fa;--card:#fff;--onacc:#fff;--pink:#eceef1}
-:root[data-style=sade][data-mode=acik][data-tone=pembe]{--pink2:#3f4a5a;--berry:#3f4a5a}
-:root[data-style=sade][data-mode=acik][data-tone=sari]{--pink2:#2f4a6d;--berry:#2f4a6d}
-:root[data-style=sade][data-mode=acik][data-tone=mavi]{--pink2:#2f6b66;--berry:#2f6b66}
-:root[data-style=sade][data-mode=acik][data-tone=yesil]{--pink2:#5f6440;--berry:#5f6440}
-:root[data-style=sade][data-mode=acik][data-tone=lila]{--pink2:#9a4f33;--berry:#9a4f33}
-:root[data-style=sade][data-mode=koyu]{--ink:#d9dde3;--head:#f2f4f7;--red:#f97066;--mute:#848c98;--line:#363b43;--soft:#2a2f36;--paper:#1b1e23;--card:#23272e;--onacc:#14171b;--pink:#2a2e35}
-:root[data-style=sade][data-mode=koyu][data-tone=pembe]{--pink2:#a9b3c1;--berry:#a9b3c1}
-:root[data-style=sade][data-mode=koyu][data-tone=sari]{--pink2:#8fb0dc;--berry:#8fb0dc}
-:root[data-style=sade][data-mode=koyu][data-tone=mavi]{--pink2:#7cc0b8;--berry:#7cc0b8}
-:root[data-style=sade][data-mode=koyu][data-tone=yesil]{--pink2:#b8bd8e;--berry:#b8bd8e}
-:root[data-style=sade][data-mode=koyu][data-tone=lila]{--pink2:#e3987d;--berry:#e3987d}
 *{box-sizing:border-box}
 html,body{margin:0;background:transparent}
 body{color:var(--ink);font:15px/1.35 var(--sans);user-select:none;-webkit-user-select:none}
@@ -127,32 +115,52 @@ hr{border:0;border-top:2px dashed var(--line);margin:12px 0}
 .seg{display:inline-flex;gap:4px}
 [data-mode=koyu] .ph button{background:rgba(0,0,0,.28)}[data-mode=koyu] .ph button:hover{background:rgba(0,0,0,.45)}
 /* ---- Sade tasarim: dalgali kenar, el yazisi baslik ve suslu simgeler yok ---- */
-:root[data-style=sade]{--sans:Inter,"Segoe UI",system-ui,sans-serif}
-[data-style=sade] .panel{border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.12)}
-[data-style=sade] .ph{background:var(--card);border-bottom:1px solid var(--line);padding:12px 12px 12px 16px}
+/* Sade (Grafit): antrasit, tek canli vurgu rengi, Space Grotesk + JetBrains Mono */
+:root[data-style=sade]{--sans:"Space Grotesk",Inter,"Segoe UI",system-ui,sans-serif;--mono:"JetBrains Mono",ui-monospace,Consolas,monospace}
+:root[data-style=sade][data-mode=koyu]{--ink:#e7e6e1;--head:#f4f3ee;--red:#ff6b5e;--mute:#7d8189;--line:#2b2e34;--soft:#23262b;--paper:#141518;--card:#1c1e22;--onacc:#141518;--pink:#23262b;--hbg:#141518;--hfg:#f4f3ee;--hline:#2b2e34}
+:root[data-style=sade][data-mode=koyu][data-tone=pembe]{--pink2:#c6ef4e;--berry:#c6ef4e;--hic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23c6ef4e%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%275%27%20y%3D%274.5%27%20width%3D%2714%27%20height%3D%2716%27%20rx%3D%272.5%27/%3E%3Cpath%20d%3D%27M9%204.5V3.5h6v1%27/%3E%3Cpath%20d%3D%27m8.5%2010%201.3%201.3%202.4-2.6M14%2010.2h2M8.5%2015.2l1.3%201.3%202.4-2.6M14%2015.4h2%27/%3E%3C/svg%3E")}
+:root[data-style=sade][data-mode=koyu][data-tone=sari]{--pink2:#f5b83d;--berry:#f5b83d;--hic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23f5b83d%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%275%27%20y%3D%274.5%27%20width%3D%2714%27%20height%3D%2716%27%20rx%3D%272.5%27/%3E%3Cpath%20d%3D%27M9%204.5V3.5h6v1%27/%3E%3Cpath%20d%3D%27m8.5%2010%201.3%201.3%202.4-2.6M14%2010.2h2M8.5%2015.2l1.3%201.3%202.4-2.6M14%2015.4h2%27/%3E%3C/svg%3E")}
+:root[data-style=sade][data-mode=koyu][data-tone=mavi]{--pink2:#5ec8f2;--berry:#5ec8f2;--hic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%235ec8f2%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%275%27%20y%3D%274.5%27%20width%3D%2714%27%20height%3D%2716%27%20rx%3D%272.5%27/%3E%3Cpath%20d%3D%27M9%204.5V3.5h6v1%27/%3E%3Cpath%20d%3D%27m8.5%2010%201.3%201.3%202.4-2.6M14%2010.2h2M8.5%2015.2l1.3%201.3%202.4-2.6M14%2015.4h2%27/%3E%3C/svg%3E")}
+:root[data-style=sade][data-mode=koyu][data-tone=yesil]{--pink2:#5ee0a0;--berry:#5ee0a0;--hic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%235ee0a0%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%275%27%20y%3D%274.5%27%20width%3D%2714%27%20height%3D%2716%27%20rx%3D%272.5%27/%3E%3Cpath%20d%3D%27M9%204.5V3.5h6v1%27/%3E%3Cpath%20d%3D%27m8.5%2010%201.3%201.3%202.4-2.6M14%2010.2h2M8.5%2015.2l1.3%201.3%202.4-2.6M14%2015.4h2%27/%3E%3C/svg%3E")}
+:root[data-style=sade][data-mode=koyu][data-tone=lila]{--pink2:#b49cff;--berry:#b49cff;--hic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23b49cff%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%275%27%20y%3D%274.5%27%20width%3D%2714%27%20height%3D%2716%27%20rx%3D%272.5%27/%3E%3Cpath%20d%3D%27M9%204.5V3.5h6v1%27/%3E%3Cpath%20d%3D%27m8.5%2010%201.3%201.3%202.4-2.6M14%2010.2h2M8.5%2015.2l1.3%201.3%202.4-2.6M14%2015.4h2%27/%3E%3C/svg%3E")}
+:root[data-style=sade][data-mode=acik]{--ink:#1d1f23;--head:#121316;--red:#d6382b;--mute:#74777e;--line:#e2e2dd;--soft:#ebebe7;--paper:#f2f2ef;--card:#ffffff;--onacc:#141518;--pink:#ebebe7;--hbg:#18191c;--hfg:#f4f3ee;--hline:#18191c}
+:root[data-style=sade][data-mode=acik][data-tone=pembe]{--pink2:#c6ef4e;--berry:#4d6b00;--hic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23c6ef4e%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%275%27%20y%3D%274.5%27%20width%3D%2714%27%20height%3D%2716%27%20rx%3D%272.5%27/%3E%3Cpath%20d%3D%27M9%204.5V3.5h6v1%27/%3E%3Cpath%20d%3D%27m8.5%2010%201.3%201.3%202.4-2.6M14%2010.2h2M8.5%2015.2l1.3%201.3%202.4-2.6M14%2015.4h2%27/%3E%3C/svg%3E")}
+:root[data-style=sade][data-mode=acik][data-tone=sari]{--pink2:#f5b83d;--berry:#8f6200;--hic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23f5b83d%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%275%27%20y%3D%274.5%27%20width%3D%2714%27%20height%3D%2716%27%20rx%3D%272.5%27/%3E%3Cpath%20d%3D%27M9%204.5V3.5h6v1%27/%3E%3Cpath%20d%3D%27m8.5%2010%201.3%201.3%202.4-2.6M14%2010.2h2M8.5%2015.2l1.3%201.3%202.4-2.6M14%2015.4h2%27/%3E%3C/svg%3E")}
+:root[data-style=sade][data-mode=acik][data-tone=mavi]{--pink2:#5ec8f2;--berry:#00709a;--hic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%235ec8f2%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%275%27%20y%3D%274.5%27%20width%3D%2714%27%20height%3D%2716%27%20rx%3D%272.5%27/%3E%3Cpath%20d%3D%27M9%204.5V3.5h6v1%27/%3E%3Cpath%20d%3D%27m8.5%2010%201.3%201.3%202.4-2.6M14%2010.2h2M8.5%2015.2l1.3%201.3%202.4-2.6M14%2015.4h2%27/%3E%3C/svg%3E")}
+:root[data-style=sade][data-mode=acik][data-tone=yesil]{--pink2:#5ee0a0;--berry:#0d7a4a;--hic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%235ee0a0%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%275%27%20y%3D%274.5%27%20width%3D%2714%27%20height%3D%2716%27%20rx%3D%272.5%27/%3E%3Cpath%20d%3D%27M9%204.5V3.5h6v1%27/%3E%3Cpath%20d%3D%27m8.5%2010%201.3%201.3%202.4-2.6M14%2010.2h2M8.5%2015.2l1.3%201.3%202.4-2.6M14%2015.4h2%27/%3E%3C/svg%3E")}
+:root[data-style=sade][data-mode=acik][data-tone=lila]{--pink2:#b49cff;--berry:#6a4fc9;--hic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27%23b49cff%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%275%27%20y%3D%274.5%27%20width%3D%2714%27%20height%3D%2716%27%20rx%3D%272.5%27/%3E%3Cpath%20d%3D%27M9%204.5V3.5h6v1%27/%3E%3Cpath%20d%3D%27m8.5%2010%201.3%201.3%202.4-2.6M14%2010.2h2M8.5%2015.2l1.3%201.3%202.4-2.6M14%2015.4h2%27/%3E%3C/svg%3E")}
+[data-style=sade] .panel{border:1px solid var(--line);border-radius:12px;box-shadow:0 16px 40px rgba(0,0,0,.28)}
+[data-mode=koyu][data-style=sade] .panel{box-shadow:0 16px 40px rgba(0,0,0,.55)}
+[data-style=sade] .ph{background:var(--hbg);border-bottom:1px solid var(--hline);padding:12px 12px 12px 14px;gap:10px}
 [data-style=sade] .ph::after,[data-style=sade] .ph svg{display:none}
-[data-style=sade] .ph b{font:600 20px/1 var(--sans);letter-spacing:-.2px}
-[data-style=sade] .ph button{background:var(--soft);border:1px solid var(--line);border-radius:8px;height:30px;padding:0 12px;font-weight:600;font-size:13px}
-[data-style=sade] .ph button:hover{background:var(--line)}
-[data-style=sade] .top h2,[data-style=sade] .set h3{font:600 16px/1.2 var(--sans);color:var(--head);letter-spacing:-.1px}
-[data-style=sade] .foot i{font:500 13px var(--sans);color:var(--mute)}
-[data-style=sade] .tabs{border-width:1px;border-radius:8px}
-[data-style=sade] .tabs button{border-radius:6px;font-weight:600;font-size:13px}
-[data-style=sade] .row,[data-style=sade] .ch{border-width:1px;border-radius:10px}
-[data-style=sade] .row.done{background:var(--card)}
-[data-style=sade] .big{border-width:2px;border-radius:10px;font-weight:700}
+[data-style=sade] .ph::before{content:'';width:28px;height:28px;border-radius:8px;flex:none;background:#26292e var(--hic) center/18px no-repeat}
+[data-style=sade] .ph b{font:600 19px/1 var(--sans);letter-spacing:-.2px;color:var(--hfg)}
+[data-style=sade] .ph button,[data-mode=koyu][data-style=sade] .ph button{background:transparent;border:1px solid #3a3d44;border-radius:8px;height:30px;padding:0 12px;font-weight:500;font-size:12.5px;color:var(--hfg)}
+[data-style=sade] .ph button:hover,[data-mode=koyu][data-style=sade] .ph button:hover{background:#26292e}
+[data-style=sade] .top h2,[data-style=sade] .set h3{font:600 15px/1.2 var(--sans);color:var(--head)}
+[data-style=sade] .wk,[data-style=sade] .st small,[data-style=sade] .tip,[data-style=sade] .foot i,[data-style=sade] .info,[data-style=sade] .set h3,[data-style=sade] .ch .h span,[data-style=sade] .cs small{font-family:var(--mono);font-style:normal;font-size:10.5px;letter-spacing:.4px;text-transform:uppercase;color:var(--mute);font-weight:500}
+[data-style=sade] .set h3{margin-top:14px}
+[data-style=sade] .tabs{border:1px solid var(--line);border-radius:8px;background:var(--soft);padding:2px}
+[data-style=sade] .tabs button{border-radius:6px;font-weight:500;font-size:12.5px;color:var(--mute);padding:3px 12px}
+[data-style=sade] .tabs button.on{background:var(--card);color:var(--head);box-shadow:0 1px 2px rgba(0,0,0,.2)}
+[data-style=sade] .row,[data-style=sade] .ch{border:1px solid var(--line);border-radius:10px}
+[data-style=sade] .row.done{background:var(--soft)}
+[data-style=sade] .big{border-width:1.5px;border-radius:10px;font-weight:600}
+[data-style=sade] .big.on{color:var(--onacc)}
 [data-style=sade] .nm,[data-style=sade] .ch .h b{font-weight:600}
-[data-style=sade] .st b,[data-style=sade] .cs b{font-weight:700}
-[data-style=sade] .wk,[data-style=sade] .cnt,[data-style=sade] .foot b{font-weight:600}
-[data-style=sade] .bar{border-radius:4px;height:8px;border-width:0;background:var(--line)}
-[data-style=sade] .bar i{border-radius:4px}
-[data-style=sade] .newc{border:1px dashed var(--mute);border-radius:10px;font-weight:600;color:var(--ink)}
-[data-style=sade] .tog,[data-style=sade] .sm,[data-style=sade] input.t{border-radius:8px;border-width:1px;font-weight:600}
-[data-style=sade] .sw{border-radius:6px}
-[data-style=sade] .g21 button{border-radius:6px;font-weight:600}
-[data-style=sade] .minus,[data-style=sade] .sh{border-radius:8px}
+[data-style=sade] .st b,[data-style=sade] .cs b{font-weight:600}
+[data-style=sade] .cnt,[data-style=sade] .foot b{font-weight:600}
+[data-style=sade] .foot b{color:var(--head)}
+[data-style=sade] .bar{border-radius:3px;height:5px;border-width:0;background:var(--line)}
+[data-style=sade] .bar i{border-radius:3px;background:var(--pink2)}
+[data-style=sade] .newc{border:1px dashed var(--mute);border-radius:10px;font-weight:500;color:var(--ink)}
+[data-style=sade] .tog,[data-style=sade] .sm,[data-style=sade] input.t{border-radius:8px;border-width:1px;font-weight:500}
+[data-style=sade] .tog.on{color:var(--onacc)}
+[data-style=sade] .sw{border-radius:7px}
+[data-style=sade] .g21 button{border-radius:6px;font-weight:500;font-family:var(--mono)}
+[data-style=sade] .minus,[data-style=sade] .sh{border-radius:7px;border-width:1.5px}
 [data-style=sade] hr{border-top:1px solid var(--line)}
-[data-style=sade] .mini svg{filter:drop-shadow(0 3px 4px rgba(0,0,0,.25))}
+[data-style=sade] .mini svg{filter:drop-shadow(0 4px 6px rgba(0,0,0,.3))}
 [data-mode=koyu] .panel{box-shadow:0 10px 28px rgba(0,0,0,.5)}
 [data-mode=koyu] .mini svg{filter:drop-shadow(0 3px 4px rgba(0,0,0,.5))}
 </style>
@@ -168,8 +176,9 @@ hr{border:0;border-top:2px dashed var(--line);margin:12px 0}
 </section>
 <script>
 {
-const COLS=['#ec968f','#54b2e8','#60c496','#b068c4','#f2c448','#f08cbe'];
-const TONES=[['pembe','#e58fb1','#5b6573'],['mavi','#8cb6e4','#2f6b66'],['yesil','#8ec69e','#6b7048'],['sari','#ecc86e','#2f4a6d'],['lila','#b89ce0','#a45a3c']];
+const COLP=['#ec968f','#54b2e8','#60c496','#b068c4','#f2c448','#f08cbe'],COLSA=['#e0623d','#2f86d6','#1e9e66','#7e5cc4','#c98e0a','#d0517f'],COLSK=['#ff8a65','#64b5f6','#5ee0a0','#b39ddb','#ffd54f','#f48fb1'];
+const cols=()=>S.style==='sade'?(S.mode==='koyu'?COLSK:COLSA):COLP;
+const TONES=[['pembe','#e58fb1','#c6ef4e'],['mavi','#8cb6e4','#5ec8f2'],['yesil','#8ec69e','#5ee0a0'],['sari','#ecc86e','#f5b83d'],['lila','#b89ce0','#b49cff']];
 const T={tr:{Title:'Alışkanlıklarım',Settings:'Ayarlar',Minimize:'Küçült',Last7:'son 7 gün',Streak:'gün seri',Back:'‹ Alışkanlıklara dön',MyHabits:'Alışkanlıkların',
  EditInfo:'İsme dokun, yaz, Enter’a bas. Sağdaki kutu günlük hedef: 8 kez dersen her dokunuş bir sayar.',Times:'kez',AddNew:'+ yeni alışkanlık ekle',Look:'Görünüm',Colour:'Renk',Style:'Tasarım',Pastel:'Pastel',Sade:'Sade',Mode:'Mod',Light:'Açık',Dark:'Koyu',Bob:'Kenarda sallanma',
  Language:'Dil',LangName:'Türkçe',On:'Açık',Off:'Kapalı',Tip:'İpucu: dünü unuttuysan küçük noktasına dokunman yeter.',TabToday:'Bugün',Tab21:'21 gün',ChHead:'21 gün kuralı',
@@ -216,7 +225,7 @@ function today(){
   if(!S.h.length)return h+`<div class="empty">${esc(Lx.Empty)}</div>`;
   h+=`<div class="wk">${[6,5,4,3,2,1,0].map(i=>`<span>${Lx.DM[add(t,-i).getDay()]}</span>`).join('')}<em>${esc(Lx.Last7)}</em></div>`;
   let nd=0;
-  S.h.forEach((x,i)=>{const c=COLS[i%COLS.length],n=cnt(x,tk),done=n>=x.g,sk=streak(x);if(done)nd++;
+  S.h.forEach((x,i)=>{const c=cols()[i%6],n=cnt(x,tk),done=n>=x.g,sk=streak(x);if(done)nd++;
     const big=x.g>1?(done?`<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`:n||''):(done?`<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`:'');
     const dots=[6,5,4,3,2,1,0].map(j=>{const k=key(add(t,-j)),v=cnt(x,k);return`<button class="dot${v>=x.g?' on':v>0?' half':''}${j===0?' today':''}" data-dot="${i}" data-k="${k}" aria-label="${k}"><i></i></button>`}).join('');
     h+=`<div class="row${done?' done':''}" style="--c:${c}"><button class="big${done?' on':''}" data-tick="${i}" title="${esc(Lx.Tick)}">${big}</button>
@@ -231,7 +240,7 @@ const tabs=()=>`<div class="tabs"><button id="tToday" class="${view==='today'?'o
 function twentyone(){
   const Lx=L(),tn=dnum(key(noon()));
   let h=`<div class="top"><h2>${esc(Lx.ChHead)}</h2>${tabs()}</div><div class="info">${esc(Lx.ChInfo)}</div>`;
-  S.ch.forEach((c,i)=>{const col=COLS[(i+2)%COLS.length],ti=tn-dnum(c.s)+1;let n=0,cells='';
+  S.ch.forEach((c,i)=>{const col=cols()[(i+2)%6],ti=tn-dnum(c.s)+1;let n=0,cells='';
     for(let d=1;d<=21;d++){let st=c.days[d]?'done':d===ti?'today':d<ti?'miss':'future';if(c.days[d])n++;cells+=`<button class="${st}" data-cd="${i}" data-d="${d}">${d}</button>`}
     let run=0,d=Math.min(ti,21);if(!c.days[d])d--;while(d>=1&&c.days[d]){run++;d--}
     const sd=parse(c.s),stt=n===21?Lx.ChDone:ti>21?Lx.ChOver:run>=2?f('ChStreak',{n:run}):f('ChDay',{d:Math.max(1,ti)});
@@ -244,7 +253,7 @@ function twentyone(){
 function settings(){
   const Lx=L();
   let h=`<button class="lnk" id="back">${esc(Lx.Back)}</button><div class="set"><h3>${esc(Lx.MyHabits)}</h3><div class="info">${esc(Lx.EditInfo)}</div>`;
-  S.h.forEach((x,i)=>{h+=`<div class="srow" style="--c:${COLS[i%COLS.length]}"><i></i><input class="t" data-ren="${i}" value="${esc(x.n)}" maxlength="40"><input class="t g" data-goal="${i}" type="number" min="1" max="30" value="${x.g}" title="${esc(Lx.Times)}"><button class="x${arm===i?' arm':''}" data-del="${i}">${arm===i?esc(Lx.DelArm):'×'}</button></div>`});
+  S.h.forEach((x,i)=>{h+=`<div class="srow" style="--c:${cols()[i%6]}"><i></i><input class="t" data-ren="${i}" value="${esc(x.n)}" maxlength="40"><input class="t g" data-goal="${i}" type="number" min="1" max="30" value="${x.g}" title="${esc(Lx.Times)}"><button class="x${arm===i?' arm':''}" data-del="${i}">${arm===i?esc(Lx.DelArm):'×'}</button></div>`});
   h+=S.h.length<6?`<div class="srow" style="--c:var(--line)"><i></i><input class="t" id="newH" maxlength="40" placeholder="${esc(Lx.AddNew)}"></div>`:'';
   h+=`<div class="msg">${esc(msg)}</div><hr><h3>${esc(Lx.Look)}</h3>
   <div class="ln"><span>${esc(Lx.Style)}</span><span class="seg"><button class="tog${S.style!=='sade'?' on':''}" data-sty="pastel">${esc(Lx.Pastel)}</button><button class="tog${S.style==='sade'?' on':''}" data-sty="sade">${esc(Lx.Sade)}</button></span></div>
