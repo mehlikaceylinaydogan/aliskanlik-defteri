@@ -3,7 +3,8 @@
 # ✅ Alışkanlık Defteri
 
 **Alışkanlıklarını işaretleyip serini sayan, estetik bir masaüstü widget'ı**
-*Windows, Mac ve Linux için · 🌍 Uygulamada dil seçeneği var: Türkçe ya da İngilizce (Ayarlar › Dil)*
+*Windows, Mac ve Linux için · 🌍 Uygulamada dil seçeneği var: Türkçe ya da İngilizce (Ayarlar › Dil)*<br>
+*📚 [Masaüstü Defterleri](#-masaüstü-defterleri-ailesi) ailesinden*
 
 </div>
 
@@ -25,7 +26,7 @@
 
 ## 💭 Neden yaptık?
 
-Su içmek, kitap okumak, spor yapmak... Hepsini bir uygulamaya yazıyoruz ama uygulamayı açmayı unutuyoruz. Alışkanlık Defteri masaüstünde duruyor: bugün kaç tanesinin kaldığını hep görüyorsun, tek dokunuşla işaretliyorsun. Ders Defteri ve Takvim Defteri'nin kardeşi; üçü yan yana bir set gibi durur.
+Su içmek, kitap okumak, spor yapmak... Hepsini bir uygulamaya yazıyoruz ama uygulamayı açmayı unutuyoruz. Alışkanlık Defteri masaüstünde duruyor: bugün kaç tanesinin kaldığını hep görüyorsun, tek dokunuşla işaretliyorsun. Masaüstü Defterleri ailesinden: Ders Defteri, Takvim Defteri ve Not Defteri ile yan yana bir set gibi durur.
 
 ## ✨ Neler yapıyor?
 
@@ -77,6 +78,17 @@ Alışkanlıkların ve tiklerin yalnızca senin bilgisayarında durur (Rainmeter
 
 - **Bilgisayarı yeniden başlatınca gelmiyorsa:** Windows Ayarlar → Uygulamalar → Başlangıç'ta **Rainmeter**'ı **Açık** yap.
 - **Sadece widget'ı kaldırmak:** sağ tıkla → **Unload skin**.
+
+## 📚 Masaüstü Defterleri ailesi
+
+Bu uygulama **Masaüstü Defterleri** ailesinden. Dördü aynı Pastel ve Sade tasarımı paylaşır, Windows, Mac ve Linux'ta çalışır ve masaüstünde yan yana bir set gibi durur.
+
+| | Uygulama | Ne işe yarar? |
+|:-:|---|---|
+| 🎀 | [Ders Defteri](https://github.com/mehlikaceylinaydogan/ders-defteri) | Moodle ödevleri, teslim tarihleri ve ders notları |
+| 📅 | [Takvim Defteri](https://github.com/mehlikaceylinaydogan/takvim-defteri) | Google ya da Apple Takvim'e tek tıkla etkinlik ekleme |
+| ✅ | **Alışkanlık Defteri** (bu sayfa) | Alışkanlık takibi, seri ve 21 gün hedefi |
+| 📝 | [Not Defteri](https://github.com/mehlikaceylinaydogan/yapiskan-not) | Masaüstünde duran pastel renkli yapışkan not kâğıdı |
 
 ## 📁 İçindekiler
 
