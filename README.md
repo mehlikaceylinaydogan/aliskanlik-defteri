@@ -26,7 +26,7 @@
 
 ## 💭 Neden yaptık?
 
-Su içmek, kitap okumak, spor yapmak... Hepsini bir uygulamaya yazıyoruz ama uygulamayı açmayı unutuyoruz. Alışkanlık Defteri masaüstünde duruyor: bugün kaç tanesinin kaldığını hep görüyorsun, tek dokunuşla işaretliyorsun. Masaüstü Defterleri ailesinden: Ders Defteri, Takvim Defteri ve Not Defteri ile yan yana bir set gibi durur.
+Su içmek, kitap okumak, spor yapmak... Hepsini bir uygulamaya yazıyoruz ama uygulamayı açmayı unutuyoruz. Alışkanlık Defteri masaüstünde duruyor: bugün kaç tanesinin kaldığını hep görüyorsun, tek dokunuşla işaretliyorsun. Masaüstü Defterleri ailesinden: Ders Defteri, Takvim Defteri ve Not Kâğıdı ile yan yana bir set gibi durur.
 
 ## ✨ Neler yapıyor?
 
@@ -88,7 +88,7 @@ Bu uygulama **Masaüstü Defterleri** ailesinden. Dördü aynı Pastel ve Sade t
 | 🎀 | [Ders Defteri](https://github.com/mehlikaceylinaydogan/ders-defteri) | Moodle ödevleri, teslim tarihleri ve ders notları |
 | 📅 | [Takvim Defteri](https://github.com/mehlikaceylinaydogan/takvim-defteri) | Google ya da Apple Takvim'e tek tıkla etkinlik ekleme |
 | ✅ | **Alışkanlık Defteri** (bu sayfa) | Alışkanlık takibi, seri ve 21 gün hedefi |
-| 📝 | [Not Defteri](https://github.com/mehlikaceylinaydogan/yapiskan-not) | Masaüstünde duran pastel renkli yapışkan not kâğıdı |
+| 📝 | [Not Kâğıdı](https://github.com/mehlikaceylinaydogan/yapiskan-not) | Masaüstünde duran pastel renkli yapışkan not kâğıdı |
 
 ## 📁 İçindekiler
 
