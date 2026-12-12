@@ -3,7 +3,7 @@
 # ✅ Alışkanlık Defteri
 
 **Alışkanlıklarını işaretleyip serini sayan, estetik bir masaüstü widget'ı**
-*An aesthetic desktop widget for Windows, Mac and Linux: for daily habits, streaks and 21-day goals*
+*Windows, Mac ve Linux için · 🌍 Uygulamada dil seçeneği var: Türkçe ya da İngilizce (Ayarlar › Dil)*
 
 </div>
 
@@ -21,7 +21,6 @@
 - İkisinin de **Açık** ve **Koyu** modu var: **Ayarlar** sayfasındaki **Tasarım** ve **Mod** satırlarından değiştirirsin; Windows'ta da Mac/Linux'ta da aynı.
 - Alışkanlıkların ve diğer ayarların değişmez, yalnızca görünüm değişir.
 
-
 ---
 
 ## 💭 Neden yaptık?
@@ -37,7 +36,7 @@ Su içmek, kitap okumak, spor yapmak... Hepsini bir uygulamaya yazıyoruz ama uy
 - 💧 **Sayaçlı alışkanlıklar:** günlük hedef koy (ör. 8 bardak su), her dokunuş bir sayar, **−** ile geri alırsın.
 - 🌱 **21 gün sayfası:** sigarayı bırakmak, her gün okumak gibi hedefler için 21 günlük takip. Önceden başladıysan başlangıcı **‹** ile geri alabilirsin. En fazla 3 hedef.
 - 🎨 **5 pastel renk:** pembe, mavi, yeşil, sarı, lila
-- 🌍 **Dil:** Türkçe ya da English
+- 🌍 **Dil:** Türkçe ya da İngilizce
 
 ## 🪟 Windows'a kurulum
 
@@ -73,10 +72,6 @@ Ayrıntılar: [mac-linux/README.md](mac-linux/README.md)
 ## 🔒 Gizlilik
 
 Alışkanlıkların ve tiklerin yalnızca senin bilgisayarında durur (Rainmeter'ın ayar klasöründe `AliskanlikDefteri-aliskanliklar.txt`). Widget'ı güncellesen ya da yeniden kursan da kaybolmaz. Hiçbir yere bağlanmaz.
-
-## 🌍 English
-
-A cute Rainmeter widget for Windows. Tap a habit to tick it for today, watch your streak grow, set daily targets (like 8 glasses of water) and track 21-day goals. Switch the language in **Ayarlar › Dil** (Settings › Language). Everything stays on your computer.
 
 ## 🛠️ Sorun çıkarsa
 
