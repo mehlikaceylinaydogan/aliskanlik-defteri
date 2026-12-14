@@ -77,7 +77,7 @@ Alışkanlıkların ve tiklerin yalnızca senin bilgisayarında durur (Rainmeter
 ## 🛠️ Sorun çıkarsa
 
 - **Bilgisayarı yeniden başlatınca gelmiyorsa:** Windows Ayarlar → Uygulamalar → Başlangıç'ta **Rainmeter**'ı **Açık** yap.
-- **Widget bulanık görünüyorsa (ekran ölçeği %125, %150 gibiyse):** Windows Rainmeter'ı resim gibi büyütüyordur. `C:\Program Files\Rainmeter\Rainmeter.exe` dosyasına sağ tıkla → **Özellikler** → **Uyumluluk** → **Yüksek DPI ayarlarını değiştir** → **Yüksek DPI ölçekleme davranışını geçersiz kıl**'ı işaretle ve **Uygulama**'yı seç. Rainmeter'ı kapatıp yeniden aç: widget keskinleşir, biraz da küçülür.
+- **Widget bulanık görünüyorsa (ekran ölçeği %125, %150 gibiyse):** Windows Rainmeter'ı resim gibi büyütüyordur. `C:\Program Files\Rainmeter\Rainmeter.exe` dosyasına sağ tıkla → **Özellikler** → **Uyumluluk** → **Yüksek DPI ayarlarını değiştir** → **Yüksek DPI ölçekleme davranışını geçersiz kıl**'ı işaretle ve **Uygulama**'yı seç. Rainmeter'ı kapatıp yeniden aç: widget keskinleşir, biraz da küçülür. Eski boyutuna getirmek için Ayarlar › Boyut'tan %125'i seç; widget o boyutta baştan çizilir, bulanıklaşmaz.
 - **Sadece widget'ı kaldırmak:** sağ tıkla → **Unload skin**.
 
 ## 📚 Masaüstü Defterleri ailesi
