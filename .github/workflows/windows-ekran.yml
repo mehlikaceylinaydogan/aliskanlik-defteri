@@ -33,6 +33,14 @@ jobs:
             $g.CopyFromScreen($b.Left, $b.Top, 0, 0, $bmp.Size)
             $bmp.Save("ekran\$ad.png"); $g.Dispose(); $bmp.Dispose()
           }
+          function FotoB($ad) {
+            Start-Sleep 6
+            $b = [Windows.Forms.SystemInformation]::VirtualScreen
+            $bmp = New-Object Drawing.Bitmap ([Math]::Min(720, $b.Width)), ([Math]::Min(1080, $b.Height))
+            $g = [Drawing.Graphics]::FromImage($bmp)
+            $g.CopyFromScreen($b.Left, $b.Top, 0, 0, $bmp.Size)
+            $bmp.Save("ekran\$ad.png"); $g.Dispose(); $bmp.Dispose()
+          }
           $c = { param($f) & $rm '!CommandMeasure' 'MeasureScript' $f 'AliskanlikDefteri' }
           & $c "Show('main')"; Foto '1-pastel-acik'
           & $c "SetMode('koyu')"; Start-Sleep 3; & $c "Show('main')"; Foto '2-pastel-koyu'
@@ -40,6 +48,10 @@ jobs:
           & $c "Show('set')"; & $c "SetMode('acik')"; Foto '4-sade-acik-ayarlar'
           & $c "Show('ch')"; Foto '5-sade-acik-21gun'
           & $c "Show('mini')"; Foto '6-sade-acik-mini'
+          # Boyut secenegi: %150 ve %125
+          & $c "SetSize('150')"; Start-Sleep 6; & $c "Show('main')"; FotoB '7-boyut-150'
+          & $c "Show('set')"; FotoB '8-boyut-150-ayarlar'
+          & $c "SetSize('125', 'set')"; Start-Sleep 4; FotoB '9-boyut-125-ayarlar'
           Get-ChildItem "$env:APPDATA\Rainmeter" -Filter *.log -ErrorAction SilentlyContinue | ForEach-Object { Get-Content $_.FullName -Tail 40 }
       - name: Ekran goruntulerini depoya koy (docs/windows-test)
         if: always()

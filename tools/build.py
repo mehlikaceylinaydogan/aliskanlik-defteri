@@ -70,24 +70,30 @@ def icon(style, mode, theme, size=(56, 60)):
             d.rounded_rectangle(box, 3 * S, fill=card, outline=rgb(p['Pink2']), width=int(1.6 * S))
         d.rounded_rectangle((24 * S, (y + 3) * S, (44 - 6 * (j == 1)) * S, (y + 6) * S), 1.5 * S, fill=rgb(p['Line'] if sade else p['Pink']))
     if sade:
-        return im.resize((56, 60), Image.LANCZOS)
+        return im.resize(size, Image.LANCZOS)
     # sparkle top right
     sx, sy = 50 * S, 6 * S
     d.polygon([(sx, sy - 4 * S), (sx + 1 * S, sy - 1 * S), (sx + 4 * S, sy), (sx + 1 * S, sy + 1 * S), (sx, sy + 4 * S),
                (sx - 1 * S, sy + 1 * S), (sx - 4 * S, sy), (sx - 1 * S, sy - 1 * S)], fill=(255, 214, 102, 255))
-    return im.resize((56, 60), Image.LANCZOS)
+    return im.resize(size, Image.LANCZOS)
 
 
-for st in tema.STYLES:
-    for md in tema.MODES:
-        for th in THEMES:
-            icon(st, md, th).save(f'{base}/{R}/Images/aliskanlik{tema.img_sfx(st, md, th)}.png')
-            # baslik simgesi tam 28x30: Rainmeter buyuk resmi kucultunce bulaniklasir
-            icon(st, md, th, (28, 30)).save(f'{base}/{R}/Images/aliskanlik-k{tema.img_sfx(st, md, th)}.png')
-            if st == 'sade':  # baslik rozeti (Grafit)
-                bas = Image.new('RGBA', (28, 30), (0, 0, 0, 0))
-                bas.alpha_composite(rozet('pano', tema.TONE['sade', md][th][0], 28), (0, 1))
-                bas.save(f'{base}/{R}/Images/bas{tema.img_sfx(st, md, th)}.png')
+# her boyut (%100 / %125 / %150) icin resimler kendi klasorunde, tam o boyutta cizilir (bkz. boyut.py)
+import boyut
+for key, z in boyut.SIZES:
+    d = f'{base}/{R}/Images' + ('' if key == '100' else key)
+    os.makedirs(d, exist_ok=True)
+    px = lambda n: boyut.rpx(n, z)
+    for st in tema.STYLES:
+        for md in tema.MODES:
+            for th in THEMES:
+                icon(st, md, th, (px(56), px(60))).save(f'{d}/aliskanlik{tema.img_sfx(st, md, th)}.png')
+                # baslik simgesi tam 28x30: Rainmeter buyuk resmi kucultunce bulaniklasir
+                icon(st, md, th, (px(28), px(30))).save(f'{d}/aliskanlik-k{tema.img_sfx(st, md, th)}.png')
+                if st == 'sade':  # baslik rozeti (Grafit)
+                    bas = Image.new('RGBA', (px(28), px(30)), (0, 0, 0, 0))
+                    bas.alpha_composite(rozet('pano', tema.TONE['sade', md][th][0], px(28)), (0, px(1)))
+                    bas.save(f'{d}/bas{tema.img_sfx(st, md, th)}.png')
 
 # ---------- ini ----------
 S = []
@@ -328,7 +334,10 @@ txt('MeterBobL', G, 20, 584, '#T_Bob#', StringAlign='LeftCenter', FontSize=9.5)
 pill('BtnBob', G, 150, 570, 70, '#BobTxt#', act('ToggleBob()'), fill='#Soft#', hover='#Pink#', color='#Berry#')
 txt('MeterLangL', G, 20, 622, '#T_Language#', StringAlign='LeftCenter', FontSize=9.5)
 pill('BtnLang', G, 150, 608, 90, '#T_LangName#', act('ToggleLang()'), fill='#Soft#', hover='#Pink#', color='#Berry#')
-txt('MeterTip', G, 20, 650, '#T_Tip#', W=360, ClipString=1, FontSize=8, FontColor='#Mute#', FontFace='#FontMono#', StringCase='#Case#')
+txt('MeterSizeL', G, 20, 660, '#T_Size#', StringAlign='LeftCenter', FontSize=9.5)
+for k, x in (('100', 150), ('125', 226), ('150', 302)):
+    pill(f'BtnSz{k}', G, x, 646, 70, f'#Sz{k}#', act(f"SetSize('{k}', 'set')"), fill='#Soft#', hover='#Pink#', color='#Berry#')
+txt('MeterTip', G, 20, 688, '#T_Tip#', W=360, ClipString=1, FontSize=8, FontColor='#Mute#', FontFace='#FontMono#', StringCase='#Case#')
 
 # ---------- 21 DAYS: a dot for each day ----------
 G = 'Ch'
@@ -371,7 +380,8 @@ for c in range(1, 4):
         Command1='[!SetVariable NewCh """$UserInput$"""]' + act(f'ChName({c})'), **inp)
 
 ini = '\n'.join(S)
-w16(f'{base}/{SK}.ini', ini)
+for sfx, txt_ in boyut.variants(ini, crlf=False).items():
+    w16(f'{base}/{SK}{sfx}.ini', txt_)
 
 # ---------- package ----------
 dest = os.environ.get('DEST', '/mnt/project-files/aliskanlik')

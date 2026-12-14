@@ -27,6 +27,7 @@ STR = {
     'Dark': ('Koyu', 'Dark'),
     'Bob': ('Kenarda sallanma', 'Gentle bobbing'),
     'Language': ('Dil', 'Language'),
+    'Size': ('Boyut', 'Size'),
     'LangName': ('Türkçe', 'English'),
     'On': ('Açık', 'On'),
     'Off': ('Kapalı', 'Off'),

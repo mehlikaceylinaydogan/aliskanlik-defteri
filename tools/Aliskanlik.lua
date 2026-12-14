@@ -266,7 +266,12 @@ function Initialize()
   end
 end
 
+local sizeChecked = false
 function Update()
+  if not sizeChecked then
+    sizeChecked = true
+    if SizeCheck() then return 0 end
+  end
   local now = os.time()
   local t = os.date('*t', now)
   if t.day ~= lastDay then
@@ -377,6 +382,7 @@ function Draw()
     end
   end
   for i, th in ipairs(THEMES) do set('Sw' .. i .. 'A', th == V('Theme') and '255' or '0') end
+  SizeLabels()
   set('ModeIco', V('Mode') == 'koyu' and '\226\152\128' or '\226\152\190')
   local sade, koyu = V('Style') == 'sade', V('Mode') == 'koyu'
   set('StPF', sade and V('Soft') or V('Pink2')); set('StPT', sade and V('Berry') or V('OnAcc'))
@@ -448,7 +454,7 @@ function Draw()
     set('PanelH', tostring(chH))
   elseif view == 'set' then
     show = {Panel = 1, Set = 1}
-    set('PanelH', '684')
+    set('PanelH', '722')
   end
   for _, g in ipairs({'Panel', 'Main', 'Empty', 'Foot', 'Set', 'R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'M1', 'M2', 'M3', 'M4', 'M5', 'M6', 'Tabs', 'Ch', 'C1', 'C2', 'C3', 'N1', 'N2', 'N3'}) do
     SKIN:Bang(show[g] and '!ShowMeterGroup' or '!HideMeterGroup', g)
@@ -603,3 +609,38 @@ function ChShift(c, dir)
   save()
   Draw()
 end
+
+-- ---------- boyut (%100 / %125 / %150) ----------
+-- Her boyut ayri bir .ini dosyasi (Ad.ini, Ad-125.ini, Ad-150.ini): her sey o boyutta cizildigi icin bulanmaz.
+local function sizeKey()
+  local s = SKIN:GetVariable('Size') or ''
+  if s ~= '125' and s ~= '150' then s = '100' end
+  return s
+end
+local function sizeFile(s)
+  local base = (SKIN:GetVariable('CURRENTFILE') or ''):gsub('%-1[25]0%.ini$', ''):gsub('%.ini$', '')
+  return base .. (s == '100' and '' or '-' .. s) .. '.ini'
+end
+function SetSize(s, back)
+  if s ~= '100' and s ~= '125' and s ~= '150' then return end
+  SKIN:Bang('!WriteKeyValue', 'Variables', 'Size', s, SKIN:GetVariable('@') .. 'Variables.inc')
+  if s == (SKIN:GetVariable('MySize') or '100') then return end
+  if back then SKIN:Bang('!WriteKeyValue', 'Variables', 'StartView', back, SKIN:GetVariable('@') .. 'Variables.inc') end
+  SKIN:Bang('!ActivateConfig', SKIN:GetVariable('CURRENTCONFIG'), sizeFile(s))
+end
+-- guncellemeden sonra Rainmeter %100 dosyasini acar: kayitli boyuta geri don
+function SizeCheck()
+  if sizeKey() ~= (SKIN:GetVariable('MySize') or '100') then
+    SKIN:Bang('!ActivateConfig', SKIN:GetVariable('CURRENTCONFIG'), sizeFile(sizeKey()))
+    return true
+  end
+  return false
+end
+function SizeLabels()
+  local k = sizeKey()
+  for _, s in ipairs({'100', '125', '150'}) do
+    SKIN:Bang('!SetVariable', 'Sz' .. s, (k == s and '\226\156\147 ' or '') .. '%' .. s)
+  end
+end
+-- Lua'nin dogrudan piksel verdigi yerler icin olcek
+function ZZ() return tonumber(SKIN:GetVariable('Z')) or 1 end
