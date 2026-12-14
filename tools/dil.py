@@ -4,6 +4,7 @@ STR = {
     'Title': ('Alışkanlıklarım', 'My Habits'),
     'Settings': ('Ayarlar', 'Settings'),
     'Minimize': ('Küçült', 'Hide'),
+    'ModeTip': ('Koyu / açık mod', 'Dark / light mode'),
     'Tooltip': ('Tıkla, bugünü işaretle', 'Click to tick today'),
     'Last7': ('son 7 gün', 'last 7 days'),
     'Streak': ('gün seri', 'day streak'),

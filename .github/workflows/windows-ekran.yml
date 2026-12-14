@@ -37,7 +37,7 @@ jobs:
           & $c "Show('main')"; Foto '1-pastel-acik'
           & $c "SetMode('koyu')"; Start-Sleep 3; & $c "Show('main')"; Foto '2-pastel-koyu'
           & $c "SetStyle('sade')"; Start-Sleep 3; & $c "Show('main')"; Foto '3-sade-koyu'
-          & $c "SetMode('acik')"; Foto '4-sade-acik-ayarlar'
+          & $c "Show('set')"; & $c "SetMode('acik')"; Foto '4-sade-acik-ayarlar'
           & $c "Show('ch')"; Foto '5-sade-acik-21gun'
           & $c "Show('mini')"; Foto '6-sade-acik-mini'
           Get-ChildItem "$env:APPDATA\Rainmeter" -Filter *.log -ErrorAction SilentlyContinue | ForEach-Object { Get-Content $_.FullName -Tail 40 }

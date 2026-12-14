@@ -44,7 +44,7 @@ SLOTCOL = ['236,150,143', '84,178,232', '96,196,150', '176,104,196', '242,196,72
 def rgb(s): return tuple(int(x) for x in s.split(','))
 
 
-def icon(style, mode, theme):
+def icon(style, mode, theme, size=(56, 60)):
     p = tema.pal(style, mode, theme)
     sade = style == 'sade'
     card = rgb(p['Card'])
@@ -82,6 +82,8 @@ for st in tema.STYLES:
     for md in tema.MODES:
         for th in THEMES:
             icon(st, md, th).save(f'{base}/{R}/Images/aliskanlik{tema.img_sfx(st, md, th)}.png')
+            # baslik simgesi tam 28x30: Rainmeter buyuk resmi kucultunce bulaniklasir
+            icon(st, md, th, (28, 30)).save(f'{base}/{R}/Images/aliskanlik-k{tema.img_sfx(st, md, th)}.png')
             if st == 'sade':  # baslik rozeti (Grafit)
                 bas = Image.new('RGBA', (28, 30), (0, 0, 0, 0))
                 bas.alpha_composite(rozet('pano', tema.TONE['sade', md][th][0], 28), (0, 1))
@@ -166,6 +168,7 @@ for i in range(1, 6):
 for c in range(1, 4):
     head += f'C{c}N=\nC{c}DV=\nC{c}Col=229,143,177\nC{c}Start=\nC{c}Cnt=\nC{c}Msg=\nC{c}Re=\nC{c}Del=\n'
     head += ''.join(f'C{c}D{d}F=255,255,255,0\nC{c}D{d}S=246,220,231,255\nC{c}D{d}T=160,113,134,255\nC{c}D{d}W=1.5\n' for d in range(1, 22))
+head += 'ModeIco=☾\n'
 S.append(head)
 
 sec('MeasureScript', Measure='Script', ScriptFile='#@#Aliskanlik.lua', UpdateDivider=10)
@@ -175,7 +178,8 @@ sec('StyScript', FontFace='#FontHead#', FontWeight=600, StringStyle='#HeadStyle#
     DynamicVariables=1, Hidden=1)
 
 # ---------- mini icon ----------
-bob = '(3*#Bob#*Sin([MeasureBob]*PI/20))'
+# tam piksele yuvarla: yarim piksellik kayma resmi bulaniklastirir
+bob = '(Round(3*#Bob#*Sin([MeasureBob]*PI/20)))'
 sec('MeterMini', Meter='Image', ImageName='#@#Images\\aliskanlik#ImgSfx#.png', X=338, Y=f'(2+{bob})', W=56, H=60, AntiAlias=1,
     DynamicVariables=1, ToolTipText=f'{NAME}: #T_Tooltip#', LeftMouseUpAction=act('Toggle()'))
 sec('MeterBadgeBg', Meter='Shape', X=380, Y=0, Shape='Ellipse 10,10,9 | Fill Color #BadgeCol#,#BadgeA# | Stroke Color #Card#,#BadgeA# | StrokeWidth 2',
@@ -195,8 +199,18 @@ sec('MeterBg', Meter='Shape', X=0, Y=0, DynamicVariables=1, Group='Panel', Hidde
 sec('MeterHeadIcon', Meter='Image', ImageName='#@#Images\\#HeadImg#.png', X=14, Y=OY + 13, W=28, H=30, AntiAlias=1,
     DynamicVariables=1, Group='Panel', Hidden=1)
 script('MeterTitle', '#TitleX#', f'({OY}+31)', '#T_Title#', 'Panel', size=19, color='#HeadFg#', StringAlign='LeftCenter')
-pill('BtnSet', 'Panel', 254, 16, 66, '#T_Settings#', act("Show('set')"), color='#HeadFg#', stroke='#PillS#')
-pill('BtnClose', 'Panel', 326, 16, 62, '#T_Minimize#', act("Show('mini')"), color='#HeadFg#', stroke='#PillS#')
+# baslik dugmeleri: yazi yerine yuvarlak simgeler (koyu/acik mod, ayarlar, kucult)
+def icobtn(nm, x, text, action, tip, size=11):
+    sh = 'Ellipse 14,14,13.5 | Fill Color {f} | Stroke Color #PillS# | StrokeWidth 1'
+    sec(nm + 'Bg', Meter='Shape', X=x, Y=OY + 16, Shape=sh.format(f='#PillF#'),
+        MouseOverAction=f'[!SetOption {nm}Bg Shape "{sh.format(f="#PillH#")}"][!UpdateMeter {nm}Bg][!Redraw]',
+        MouseLeaveAction=f'[!SetOption {nm}Bg Shape "{sh.format(f="#PillF#")}"][!UpdateMeter {nm}Bg][!Redraw]',
+        LeftMouseUpAction=action, ToolTipText=tip, DynamicVariables=1, Group='Panel', Hidden=1)
+    sec(nm, Meter='String', MeterStyle='StyTxt', X=x + 14, Y=OY + 30, StringAlign='CenterCenter', FontFace='Segoe UI Symbol', FontWeight=400,
+        FontSize=size, FontColor='#HeadFg#', Text=text, ToolTipText=tip, LeftMouseUpAction=action, Group='Panel')
+icobtn('BtnMode', 288, '#ModeIco#', act('ToggleMode()'), '#T_ModeTip#')
+icobtn('BtnSet', 322, '\u2699', act("Show('set')"), '#T_Settings#', size=12)
+icobtn('BtnClose', 356, '\u2013', act("Show('mini')"), '#T_Minimize#')
 
 # ---------- tabs: today / 21 days ----------
 sec('MeterTabs', Meter='Shape', X=232, Y=OY + 70, Shape='Rectangle 0,0,154,26,#TabR# | Fill Color #Soft# | Stroke Color #Frame# | StrokeWidth 1.5',
@@ -255,6 +269,12 @@ sec('MeterProgBg', Meter='Shape', X=14, Y=FY % (OY + 22),
     Shape='Rectangle 0,0,372,12,#BarR# | Fill Color #Soft# | Stroke Color #Frame# | StrokeWidth 1',
     Shape2='Rectangle 0,0,#ProgW#,12,#BarR# | Fill Color #Pink2# | StrokeWidth 0', DynamicVariables=1, Group='Foot', Hidden=1)
 
+# renk noktalari ana ekranin altinda: ayarlara girmeden renk degisir
+for i in range(1, 6):
+    sec(f'MeterHSw{i}', Meter='Shape', X=14 + (i - 1) * 24, Y=FY % (OY + 46), DynamicVariables=1, Group='Main', Hidden=1, ToolTipText=f'#DotN{i}#',
+        Shape=f'Ellipse 10,10,9 | Fill Color 0,0,0,0 | Stroke Color #Ink#,#Sw{i}A# | StrokeWidth 1.5',
+        Shape2=f'Ellipse 10,10,6.5 | Fill Color #Dot{i}# | StrokeWidth 0',
+        LeftMouseUpAction=act(f'SetTheme({i})'))
 # ---------- SETTINGS ----------
 G = 'Set'
 sec('MeterSBack', Meter='String', MeterStyle='StyTxt', X=20, Y=OY + 72, FontSize=9, FontWeight='#W8#', FontColor='#Berry#', Text='#T_Back#',

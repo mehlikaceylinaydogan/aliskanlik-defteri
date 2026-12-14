@@ -213,8 +213,14 @@ end
 local function applyTheme(th, st, md)
   local f = io.open(themePath(), 'w')
   if f then f:write(th .. '|' .. st .. '|' .. md .. '\n'); f:close() end
-  SKIN:Bang('!WriteKeyValue', 'Variables', 'StartView', 'set', V('@') .. 'Variables.inc')
+  -- renk/mod ana ekrandan degistiyse yenilemeden sonra yine ana ekran acilsin
+  SKIN:Bang('!WriteKeyValue', 'Variables', 'StartView', view == 'set' and 'set' or 'main', V('@') .. 'Variables.inc')
   if writeTheme(th, st, md) then SKIN:Bang('!Refresh') end
+end
+
+function ToggleMode()
+  local th, st, md = cur()
+  applyTheme(th, st, md == 'koyu' and 'acik' or 'koyu')
 end
 
 function SetTheme(i)
@@ -371,6 +377,7 @@ function Draw()
     end
   end
   for i, th in ipairs(THEMES) do set('Sw' .. i .. 'A', th == V('Theme') and '255' or '0') end
+  set('ModeIco', V('Mode') == 'koyu' and '\226\152\128' or '\226\152\190')
   local sade, koyu = V('Style') == 'sade', V('Mode') == 'koyu'
   set('StPF', sade and V('Soft') or V('Pink2')); set('StPT', sade and V('Berry') or V('OnAcc'))
   set('StSF', sade and V('Pink2') or V('Soft')); set('StST', sade and V('OnAcc') or V('Berry'))
@@ -433,7 +440,7 @@ function Draw()
     show = {Panel = 1, Main = 1, Tabs = 1}
     if n == 0 then show.Empty = 1 else show.Foot = 1 end
     for r = 1, n do show['R' .. r] = 1; if counters[r] then show['M' .. r] = 1 end end
-    set('PanelH', tostring(foot + 52))
+    set('PanelH', tostring(foot + 80))
   elseif view == 'ch' then
     show = {Panel = 1, Tabs = 1, Ch = 1}
     for c = 1, nc do show['C' .. c] = 1 end
