@@ -27,6 +27,7 @@ def w16(path, text):
 
 
 w16(f'{base}/{R}/Variables.inc', "[Variables]\nBob=1\nLang=tr\nStartView=\n"
+    "; boyut: 100, 125 ya da 150\nSize=\n"
     # ç/ğ/ş gibi harfli Windows kullanıcı adlarında Lua dosya açamazsa kayıtlar burada durur, güncellemede korunur
     + ''.join(f'KV_{SK}_{k}_txt=\n' for k in ('aliskanliklar', 'tema')))
 lua = open(f'{HERE}/Aliskanlik.lua', encoding='utf-8').read()
