@@ -1,5 +1,6 @@
 -- Aliskanlik Defteri: gunluk aliskanliklari isaretle, seriyi say
 local view = 'mini'
+local zSet = false
 local slots = {}      -- slots[s] = name ('' = empty)
 local done = {}       -- done[s]['YYYY-MM-DD'] = how many times that day
 local goal = {}       -- goal[s] = daily target (1 = a simple tick)
@@ -292,6 +293,11 @@ end
 
 -- ---------- views ----------
 function Show(v)
+  -- acik pencere diger widget simgelerinin ustunde dursun (kapatma dugmesi altta kalmasin), kapaninca normale donsun
+  if (v == 'mini') ~= (view == 'mini') or not zSet then
+    SKIN:Bang('!ZPos', v == 'mini' and '0' or '1')
+    zSet = true
+  end
   view = v
   armed = nil
   chArm = nil

@@ -190,9 +190,9 @@ bob = '(Round(3*#Bob#*Sin([MeasureBob]*PI/20)))'
 sec('MeterMini', Meter='Image', ImageName='#@#Images\\aliskanlik#ImgSfx#.png', X=338, Y=f'(2+{bob})', W=56, H=60, AntiAlias=1,
     DynamicVariables=1, ToolTipText=f'{NAME}: #T_Tooltip#', LeftMouseUpAction=act('Toggle()'))
 sec('MeterBadgeBg', Meter='Shape', X=380, Y=0, Shape='Ellipse 10,10,9 | Fill Color #BadgeCol#,#BadgeA# | Stroke Color #Card#,#BadgeA# | StrokeWidth 2',
-    DynamicVariables=1)
+    DynamicVariables=1, ToolTipText=f'{NAME}: #T_Tooltip#', LeftMouseUpAction=act('Toggle()'))
 sec('MeterBadge', Meter='String', MeterStyle='StyTxt', X=390, Y=2, StringAlign='Center', FontWeight='#W9#', FontSize=8, FontColor='255,255,255',
-    Text='#Badge#', Hidden=0)
+    Text='#Badge#', Hidden=0, ToolTipText=f'{NAME}: #T_Tooltip#', LeftMouseUpAction=act('Toggle()'))
 
 # ---------- panel frame ----------
 shp = {'Shape': f'Rectangle 1.5,{OY + 1.5},397,(#PanelH#-3),#PanelR# | Fill Color #Paper# | Stroke Color #Frame# | StrokeWidth #FrameW#',
