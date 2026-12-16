@@ -288,7 +288,7 @@ sec('MeterSBack', Meter='String', MeterStyle='StyTxt', X=20, Y=OY + 72, FontSize
     SolidColor='0,0,0,1', LeftMouseUpAction=act("Show('main')"), Group=G)
 script('MeterSL1', 20, 94, '#T_MyHabits#', G)
 txt('MeterSInfo', G, 20, 122, '#T_EditInfo#', W=360, H=32, ClipString=2, FontSize=8.5, FontColor='#Mute#')
-inp = dict(Measure='Plugin', Plugin='InputText', FontFace='#FontBody#', FontSize=10, FontColor='#Ink#', SolidColor='#Card#',
+inp = dict(Measure='Plugin', Plugin='InputText', FontFace='#FontBody#', FontSize=10, FontColor='#Ink#', SolidColor='#Soft#',
            FocusDismiss=1, DynamicVariables=1)
 # note: FocusDismiss must stay 1, an InputText box left open freezes the rest of the widget
 for s in range(1, 7):
@@ -300,14 +300,14 @@ for s in range(1, 7):
     sec(f'MeterS{s}GBox', Meter='Shape', X=298, Y=OY + y, Shape='Rectangle 0,0,54,30,#BoxR# | Fill Color #Soft# | Stroke Color #Frame# | StrokeWidth 1.5',
         DynamicVariables=1, Group=G, Hidden=1, ToolTipText='#T_GoalTip#', LeftMouseUpAction=f'[!CommandMeasure MeasureGoal{s} "ExecuteBatch 1"]')
     txt(f'MeterS{s}G', G, 325, y + 15, f'#S{s}G#', StringAlign='CenterCenter', FontSize=9, FontWeight='#W9#', FontColor='#Berry#')
-    sec(f'MeasureGoal{s}', X=306, Y=OY + y + 3, W=38, H=24, DefaultValue=f'#S{s}GV#',
+    sec(f'MeasureGoal{s}', X=311, Y=OY + y + 3, W=28, H=24, DefaultValue=f'#S{s}GV#',
         Command1='[!SetVariable NewGoal """$UserInput$"""]' + act(f'Goal({s})'), **inp)
     txt(f'MeterS{s}Txt', G, 58, y + 15, f'#S{s}N#', W=225, ClipString=1, StringAlign='LeftCenter', FontSize=9.5, FontWeight='#W8#',
         FontColor=f'#S{s}T#')
     sec(f'MeterS{s}X', Meter='String', MeterStyle='StyTxt', X=384, Y=OY + y + 15, W=38, H=30, StringAlign='RightCenter', FontSize=10,
         FontWeight='#W9#', FontColor='#Red#', Text=f'#S{s}X#', SolidColor='0,0,0,1', ToolTipText='#T_DelTip#',
         LeftMouseUpAction=act(f'Del({s})'), Group=G)
-    sec(f'MeasureIn{s}', X=56, Y=OY + y + 3, W=226, H=24, DefaultValue=f'#S{s}D#',
+    sec(f'MeasureIn{s}', X=57, Y=OY + y + 3, W=220, H=24, DefaultValue=f'#S{s}D#',
         Command1='[!SetVariable NewName """$UserInput$"""]' + act(f'Rename({s})'), **inp)
 txt('MeterSStatus', G, 20, 402, '#Status#', W=360, ClipString=1, FontSize=8.5, FontWeight='#W8#', FontColor='#Red#')
 script('MeterSL2', 20, 422, '#T_Look#', G)
